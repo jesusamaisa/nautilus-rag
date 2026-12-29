@@ -18,7 +18,7 @@ def test_question_set_is_complete():
     for q in questions:
         assert q.en and q.tr and q.en != q.tr
         assert bool(q.evidence) == (q.type != "unanswerable")
-        assert {place.paper for fact in q.evidence for place in fact} <= papers
+        assert {paper for fact in q.evidence for paper, _ in fact.places} <= papers
 
 
 @pytest.mark.papers
