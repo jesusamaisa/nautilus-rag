@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nautilus</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 4a12 12 0 1 0 12 12h-6a6 6 0 1 1-6-6z' fill='%230b6e8f'/></svg>">
+<style>
+:root{
+  --page:#f6f8f8;--surface:#fff;--line:#d6dfe1;--ink:#14272d;--muted:#56686e;--accent:#0b6e8f;--accent-ink:#fff;--mark:#ffe9a8;--bad:#a8322a;
+  color-scheme:light dark;
+}
+@media(prefers-color-scheme:dark){:root{--page:#0c1518;--surface:#142126;--line:#2b3c42;--ink:#e8f0f1;--muted:#9db0b5;--accent:#5fc1e0;--accent-ink:#07242e;--mark:#4d4218;--bad:#ff9288}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",sans-serif}
+header,main,footer{max-width:1080px;margin:auto;padding:0 20px}
+header{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding-block:20px 12px}
+h1{font-size:1.2rem;margin:0}
+#state{color:var(--muted);font-size:.88rem}
+form{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0}
+textarea,select,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px}
+textarea{padding:12px;resize:vertical;min-height:54px;width:100%}
+button{padding:9px 16px;min-height:44px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+:is(button,textarea,select,a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.options{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;color:var(--muted);font-size:.9rem}
+.options select{padding:7px;max-width:min(420px,70vw);min-height:40px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 24px}
+.examples button{font-size:.9rem;padding:7px 12px;text-align:left}
+article{border-top:1px solid var(--line);padding:22px 0 26px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px}
+article h2{grid-column:1/-1;font-size:1.08rem;margin:0}
+.text{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.text a{color:var(--accent);text-decoration:none;font-weight:600;padding:0 1px}
+.uncited{border-bottom:2px dotted var(--bad)}
+.meta{color:var(--muted);font-size:.86rem;margin:0}
+.meta button{padding:3px 10px;min-height:32px;font-size:.86rem}
+ol.sources{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.sources details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 12px}
+.sources details:target,.sources details.lit{background:var(--mark)}
+.sources details.unused{opacity:.72}
+summary{cursor:pointer;font-size:.92rem;overflow-wrap:anywhere}
+summary small{display:block;color:var(--muted)}
+.sources p{font-size:.9rem;margin:8px 0;overflow-wrap:anywhere}
+.sources a{color:var(--accent)}
+.error{color:var(--bad)}
+footer{color:var(--muted);font-size:.86rem;padding-block:26px;border-top:1px solid var(--line)}
+footer ul{padding-left:18px;columns:2;column-gap:34px}
+footer li{break-inside:avoid;margin-bottom:6px}
+footer a{color:inherit}
+@media(max-width:760px){article{grid-template-columns:1fr}footer ul{columns:1}form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Nautilus</h1><span id="state">Connecting…</span></header>
+<main>
+  <form id="form">
+    <textarea id="question" rows="2" maxlength="500" required minlength="3" aria-label="Question" placeholder="Ask about underwater vision, robots, sonar, ships, whales or reefs, in English or Turkish"></textarea>
+    <button class="primary" id="send">Ask</button>
+    <div class="options">
+      <label>Search in <select id="paper"><option value="">all papers</option></select></label>
+      <label><input type="checkbox" id="follow"> Follow-up to the last answer</label>
+    </div>
+  </form>
+  <div class="examples" id="examples"></div>
+  <div id="answers" aria-live="polite"></div>
+</main>
+<footer>
+  <p>Answers are written by a small language model from the passages next to them and can be wrong. Open the source before you rely on a statement.</p>
+  <details><summary>The papers and their licences</summary><ul id="papers"></ul></details>
+</footer>
+<script>
+const $=id=>document.getElementById(id), make=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const EXAMPLES=["Does image enhancement help underwater object detection?","Why does ship noise travel further in shallow water?","Su altı aracını uzaktan kullanmak neden zordur?","Gemi izlerinde neden boşluklar oluşur?"];
+const turns=[]; let count=0;
+for(const q of EXAMPLES)$("examples").append(make("button",{type:"button",textContent:q,onclick(){$("question").value=q;$("form").requestSubmit()}}));
+
+async function start(){
+  try{
+    const [health,papers]=await Promise.all(["health","papers"].map(p=>fetch("/api/v1/"+p).then(r=>{if(!r.ok)throw 0;return r.json()})));
+    $("state").textContent=`${papers.length} papers, ${health.passages.toLocaleString("en")} passages. `+(health.language_model_ready?`Answers by ${health.language_model}.`:`The language model ${health.language_model} is not running, so only sources can be shown.`);
+    for(const p of papers){
+      $("paper").append(make("option",{value:p.id,textContent:p.title}));
+      $("papers").append(make("li",{},make("a",{href:p.url,target:"_blank",rel:"noopener",textContent:p.title}),` ${p.authors[0]}${p.authors.length>1?" et al.":""}, ${p.published.slice(0,4)}, ${p.license}`));
+    }
+  }catch{$("state").textContent="The service does not respond.";$("state").className="error"}
+}
+
+function sources(box,data,n){
+  const used=new Set(data.sentences.flatMap(s=>s.sources));
+  box.replaceChildren(...data.passages.map((p,i)=>{
+    const d=make("details",{id:`s${n}-${i+1}`,className:used.has(i+1)?"":"unused"},
+      make("summary",{},`[${i+1}] ${p.title}`,make("small",{textContent:`page ${p.page}${p.section?", "+p.section:""}${used.has(i+1)?"":", not cited"}`})),
+      make("p",{textContent:p.text}),make("a",{href:p.url,target:"_blank",rel:"noopener",textContent:"Open the paper at this page"}));
+    return make("li",{},d)}));
+}
+function written(box,data,n){
+  box.replaceChildren();
+  for(const s of data.sentences){
+    const span=make("span",{textContent:s.text});
+    if(data.answered&&!s.sources.length){span.className="uncited";span.title="The model gave no source for this sentence"}
+    box.append(span);
+    for(const k of s.sources)box.append(make("a",{href:`#s${n}-${k}`,textContent:`[${k}]`,ariaLabel:`Source ${k}`,onclick(e){e.preventDefault();const d=$(`s${n}-${k}`);document.querySelectorAll(".lit").forEach(x=>x.classList.remove("lit"));d.open=true;d.classList.add("lit");d.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}));
+    box.append(" ");
+  }
+}
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const question=$("question").value.trim(); if(question.length<3)return;
+  const n=++count, text=make("p",{className:"text",textContent:"Searching the papers…"}), meta=make("p",{className:"meta"}), list=make("ol",{className:"sources"});
+  $("answers").prepend(make("article",{},make("h2",{textContent:question}),make("div",{},text,meta),list));
+  $("send").disabled=true;
+  const body={question,papers:$("paper").value?[$("paper").value]:null,history:$("follow").checked?turns.slice(-3):[]};
+  let raw="";
+  try{
+    const r=await fetch("/api/v1/ask/stream",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error("The question was not accepted.");
+    const reader=r.body.pipeThrough(new TextDecoderStream()).getReader(); let rest="";
+    for(;;){
+      const {value,done}=await reader.read(); if(done)break;
+      const blocks=(rest+value).split("\n\n"); rest=blocks.pop();
+      for(const b of blocks){
+        const name=b.match(/^event: (.*)$/m)[1], data=JSON.parse(b.match(/^data: (.*)$/m)[1]);
+        if(name==="piece"){raw+=data;if(!"NOT_FOUND".startsWith(raw.trim()))text.textContent=raw}
+        else if(name==="error")throw new Error("The language model did not answer. Is Ollama running?");
+        else{
+          written(text,data,n);sources(list,data,n);turns.push({question:data.question,answer:data.text});
+          meta.textContent=`${data.seconds.total.toFixed(1)} s, ${data.tokens.prompt_tokens+data.tokens.answer_tokens} tokens `;
+          if(data.question!==question)meta.append(`Searched for: ${data.question} `);
+          for(const [label,helpful] of [["Helpful",true],["Not helpful",false]])
+            meta.append(make("button",{type:"button",textContent:label,async onclick(){const ok=(await fetch(`/api/v1/questions/${data.id}/feedback`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({helpful})})).ok;meta.querySelectorAll("button").forEach(b=>b.remove());meta.append(ok?"Thanks, noted.":"Could not save that.")}})," ");
+        }
+      }
+    }
+  }catch(err){text.textContent=err.message;text.classList.add("error")}
+  $("send").disabled=false;
+});
+$("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("form").requestSubmit()}});
+start();
+</script>
+</body>
+</html>
