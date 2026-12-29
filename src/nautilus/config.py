@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     llm: str = "qwen3.5:4b"
     device: str = "auto"
     # Search settings. The values come from the experiments in reports/.
-    embedding: str = "bge-m3"
+    embedding: str = "e5-base"
     chunk_method: str = "recursive"
     chunk_size: int = 256
     chunk_overlap: int = 32
@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     rerank: bool = True
     reranked: int = 30  # passages the cross-encoder reads
     passages: int = 8  # passages the language model gets
-    min_relevance: float = 0.0  # below this the question counts as not covered
+    min_relevance: float = 0.002  # below this the language model is not even asked
 
     @property
     def pdf_dir(self) -> Path:
