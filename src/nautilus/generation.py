@@ -2,6 +2,7 @@
 
 import csv
 import json
+from collections import Counter
 from collections.abc import Iterator, Sequence
 from dataclasses import asdict
 from pathlib import Path
@@ -171,18 +172,30 @@ def report() -> dict[str, Any]:
             for language in ("en", "tr")
         }
     if GRADES.exists():
-        grades = {(g["id"], g["language"]): g["grade"] for g in read(GRADES)}
+        # Verdicts from reading: correct, partial, wrong or refused. For a question without an
+        # answer in the papers, "correct" means that the reply invents nothing.
+        verdict = {(g["id"], g["language"]): g["grade"] for g in read(GRADES)}
         for split in ("dev", "test"):
             for language in ("en", "tr"):
-                marked = [
-                    grades[r["id"], language]
-                    for r in rows
-                    if r["split"] == split
-                    and r["language"] == language
-                    and (r["id"], language) in grades
-                ]
-                out[split][language]["grades"] = {
-                    grade: marked.count(grade) for grade in ("correct", "partial", "wrong")
+                group = [r for r in rows if r["split"] == split and r["language"] == language]
+                counts = {
+                    possible: Counter(
+                        verdict[r["id"], language]
+                        for r in group
+                        if (r["type"] != "unanswerable") == possible
+                    )
+                    for possible in (True, False)
+                }
+                out[split][language]["read_by_grader"] = {
+                    "answerable": dict(counts[True]),
+                    "correct": share(
+                        [
+                            verdict[r["id"], language] == "correct"
+                            for r in group
+                            if r["type"] != "unanswerable"
+                        ]
+                    ),
+                    "unanswerable": dict(counts[False]),
                 }
     save("answers", out)
     ANSWERS.write_text(
