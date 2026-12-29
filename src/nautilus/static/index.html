@@ -38,13 +38,14 @@ article h2{grid-column:1/-1;font-size:1.08rem;margin:0}
 ol.sources{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
 .sources details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 12px}
 .sources details:target,.sources details.lit{background:var(--mark)}
-.sources details.unused{opacity:.72}
+.sources details.unused{background:none}.unused summary{color:var(--muted)}
 summary{cursor:pointer;font-size:.92rem;overflow-wrap:anywhere}
 summary small{display:block;color:var(--muted)}
 .sources p{font-size:.9rem;margin:8px 0;overflow-wrap:anywhere}
 .sources a{color:var(--accent)}
 .error{color:var(--bad)}
-footer{color:var(--muted);font-size:.86rem;padding-block:26px;border-top:1px solid var(--line)}
+footer{color:var(--muted);font-size:.86rem;padding-bottom:26px}
+footer>p{border-top:1px solid var(--line);padding-top:22px;margin-top:0}
 footer ul{padding-left:18px;columns:2;column-gap:34px}
 footer li{break-inside:avoid;margin-bottom:6px}
 footer a{color:inherit}
@@ -55,7 +56,7 @@ footer a{color:inherit}
 <header><h1>Nautilus</h1><span id="state">Connecting…</span></header>
 <main>
   <form id="form">
-    <textarea id="question" rows="2" maxlength="500" required minlength="3" aria-label="Question" placeholder="Ask about underwater vision, robots, sonar, ships, whales or reefs, in English or Turkish"></textarea>
+    <textarea id="question" rows="2" spellcheck="false" maxlength="500" required minlength="3" aria-label="Question" placeholder="Ask about underwater vision, robots, sonar, ships, whales or reefs, in English or Turkish"></textarea>
     <button class="primary" id="send">Ask</button>
     <div class="options">
       <label>Search in <select id="paper"><option value="">all papers</option></select></label>
@@ -106,7 +107,7 @@ function written(box,data,n){
 }
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();
-  const question=$("question").value.trim(); if(question.length<3)return;
+  const question=$("question").value.trim(); if(question.length<3||$("send").disabled)return;
   const n=++count, text=make("p",{className:"text",textContent:"Searching the papers…"}), meta=make("p",{className:"meta"}), list=make("ol",{className:"sources"});
   $("answers").prepend(make("article",{},make("h2",{textContent:question}),make("div",{},text,meta),list));
   $("send").disabled=true;
