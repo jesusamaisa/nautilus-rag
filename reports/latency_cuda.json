@@ -1,0 +1,17 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "passages": 2797,
+  "questions": 40,
+  "embed": {
+    "median_ms": 28.0,
+    "p95_ms": 38.9
+  },
+  "search": {
+    "median_ms": 25.5,
+    "p95_ms": 36.2
+  },
+  "rerank": {
+    "median_ms": 316.6,
+    "p95_ms": 333.4
+  }
+}
