@@ -792,7 +792,12 @@
           }
         }
       }
-    }
+    },
+    "recall@5 gained by translating": [
+      0.1579,
+      0.0395,
+      0.2895
+    ]
   },
   "test": {
     "questions": 76,
@@ -1581,6 +1586,11 @@
           }
         }
       }
-    }
+    },
+    "recall@5 gained by translating": [
+      0.2171,
+      0.1053,
+      0.3355
+    ]
   }
 }
