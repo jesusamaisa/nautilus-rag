@@ -21,6 +21,7 @@ NAMED = re.compile(
 )
 END_MATTER = re.compile(r"^(?:\W|\d|[IVX]+\.)*(references|bibliography)[.:]?$", re.IGNORECASE)
 SOFT_HYPHEN = "\u00ad"
+APPENDIX = re.compile(r"^(?:[A-Z]\.?\s+)?(appendix|appendices|supplementary)\b", re.IGNORECASE)
 WORD = re.compile(r"[^\W\d_]{2,}")
 
 
@@ -148,25 +149,39 @@ def join_lines(lines: list[str]) -> tuple[str, list[Section]]:
     return "".join(parts), sections
 
 
+def drop_references(pages: list[list[str]]) -> list[list[str]]:
+    """Leave out reference lists: they match many keywords and answer nothing."""
+    out, skipping = [], False
+    for lines in pages:
+        keep = []
+        for i, line in enumerate(lines):
+            if skipping:
+                skipping = not APPENDIX.match(line)
+            elif END_MATTER.match(line):
+                # In a table of contents the word is not followed by numbered or dated entries.
+                following = " ".join(lines[i + 1 : i + 8])
+                skipping = bool(re.search(r"\[1\]|\b(?:19|20)\d\d\b", following)) or (
+                    i + 1 == len(lines) and lines is not pages[0]
+                )
+            if not skipping:
+                keep.append(line)
+        out.append(keep)
+    return out
+
+
 def parse(doc_id: str, path: Path) -> Document:
     """Read a PDF and drop running lines and the reference list."""
-    pages = drop_running_lines(read_pages(path))
-    text, starts, sections, empty = "", [], [], []
-    done = False
-    for number, lines in enumerate(pages, 1):
+    raw = read_pages(path)
+    pages = drop_references(drop_running_lines(raw))
+    text, starts, sections = "", [], []
+    for lines in pages:
         starts.append(len(text))
-        if done:
-            continue
-        cut = next((i for i, line in enumerate(lines) if END_MATTER.match(line)), None)
-        # A reference list in the first third would be a table of contents entry.
-        if cut is not None and number > len(pages) / 3:
-            lines, done = lines[:cut], True
         body, found = join_lines(lines)
-        if len(WORD.findall(body)) < 5 and not done:
-            empty.append(number)
         sections += [Section(len(text) + s.start, s.title) for s in found]
         if body.endswith(SOFT_HYPHEN):  # a word that continues on the next page
             text += body[:-1]
-        else:
+        elif body:
             text += body if body.endswith("\n") else body + "\n"
+    # Pages without text are scans or full-page figures; they are reported, not silently lost.
+    empty = [n for n, lines in enumerate(raw, 1) if len(WORD.findall(" ".join(lines))) < 5]
     return Document(doc_id, text, starts, sections, empty)
