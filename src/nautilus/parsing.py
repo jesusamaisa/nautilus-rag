@@ -105,9 +105,13 @@ def drop_running_lines(pages: list[list[str]], edge: int = 3) -> list[list[str]]
 def is_heading(line: str) -> bool:
     """Whether a line looks like a section title of a paper."""
     if NAMED.match(line):
-        return True
-    words = WORD.findall(line)
-    return bool(NUMBERED.match(line)) and 1 <= len(words) <= 12 and not line.endswith(",")
+        return line[0].isupper()  # "evaluation." alone on a line is the end of a sentence
+    if not NUMBERED.match(line) or " is with " in line or line.endswith((",", "-", SOFT_HYPHEN)):
+        return False
+    # Without a dot after the number it may also be an affiliation or a step of an algorithm.
+    if re.match(r"\d+ ", line) and re.search(r"[,:]", line):
+        return False
+    return 1 <= len(WORD.findall(line)) <= 12
 
 
 def join_lines(lines: list[str]) -> tuple[str, list[Section]]:
