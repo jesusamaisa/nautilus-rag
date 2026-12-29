@@ -37,7 +37,7 @@ def index() -> None:
     chunks = cut_corpus(settings.chunk_method, settings.chunk_size, settings.chunk_overlap, name)
     typer.echo(f"{len(chunks)} passages, computing vectors with {name}")
     texts = [passage_text(papers[c.doc], c) for c in chunks]
-    vectors = cached_vectors(name, texts, embedder(name).passages)
+    vectors = cached_vectors(name, texts, lambda t: embedder(name).passages(t))
     info = {
         "embedding": name,
         "method": settings.chunk_method,
