@@ -4,8 +4,10 @@ import hashlib
 import json
 from collections.abc import Callable, Sequence
 from functools import lru_cache
+from typing import Any
 
 import numpy as np
+from transformers import AutoTokenizer
 
 from nautilus.chunking import Chunk, chunk
 from nautilus.config import settings
@@ -22,6 +24,13 @@ def load_documents() -> dict[str, Document]:
     if missing:
         raise FileNotFoundError(f"{len(missing)} papers are missing; run `nautilus download`")
     return {p.id: parse(p.id, p.path) for p in papers}
+
+
+@lru_cache(maxsize=1)
+def tokenizer() -> Any:
+    """The tokenizer that measures passage sizes; it loads without its model."""
+    spec = EMBEDDINGS["e5-small"]
+    return AutoTokenizer.from_pretrained(spec.repo, revision=spec.revision)
 
 
 @lru_cache(maxsize=4)
@@ -57,12 +66,11 @@ def cut_corpus(method: str, size: int, overlap: int, model: str = "bge-m3") -> l
 
     All embedding models here share the XLM-RoBERTa tokenizer, so sizes mean the same for each.
     """
-    encoder = embedder(model)
 
     def encode(texts: list[str]) -> np.ndarray:
-        return cached_vectors(model, texts, encoder.passages)
+        return cached_vectors(model, texts, lambda t: embedder(model).passages(t))
 
     out: list[Chunk] = []
     for document in load_documents().values():
-        out += chunk(document, encoder.tokenizer, method, size, overlap, encode)
+        out += chunk(document, tokenizer(), method, size, overlap, encode)
     return out
