@@ -502,6 +502,23 @@
   "sha256": "3f3a408a7e32180e5bbebe30d0af0a55313ab24ca736adec04167172007353c2"
  },
  {
+  "id": "2608.26932v3",
+  "title": "Contact-Aided Factor-Graph Localization for Underwater Sampling",
+  "authors": [
+   "Michele Grimaldi",
+   "Yosaku Maeda",
+   "Hitoshi Kakami",
+   "Ignacio Carlucho",
+   "Yvan R. Petillot",
+   "Tomoya Inoue"
+  ],
+  "published": "2026-08-27",
+  "topic": "underwater navigation",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2608.26932v3",
+  "sha256": "24936ddb37c9092f7963bb071cedad940036e0f96ef1997f51452714a5b0ae90"
+ },
+ {
   "id": "2103.07138v2",
   "title": "UIEC^2-Net: CNN-based Underwater Image Enhancement Using Two Color Space",
   "authors": [
@@ -517,6 +534,19 @@
   "sha256": "5d3907b828fd089ac5dee6f06f27c1366b9738264c47dc47b3ba7ecb8e874e87"
  },
  {
+  "id": "2209.10151v1",
+  "title": "Review On Deep Learning Technique For Underwater Object Detection",
+  "authors": [
+   "Radhwan Adnan Dakhil",
+   "Ali Retha Hasoon Khayeat"
+  ],
+  "published": "2022-09-21",
+  "topic": "underwater vision",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2209.10151v1",
+  "sha256": "2d6f9ceb16b399109a1fef823f4c16f14c1e12d3c4371bf7fbddd7379abcc73f"
+ },
+ {
   "id": "2209.13091v2",
   "title": "WaterNeRF: Neural Radiance Fields for Underwater Scenes",
   "authors": [
@@ -529,6 +559,21 @@
   "license": "CC BY 4.0",
   "url": "https://arxiv.org/pdf/2209.13091v2",
   "sha256": "0e6a2d3922fdc0d28e32e9513d998daf9fc5ecb89abcbe963756e0f74f827aeb"
+ },
+ {
+  "id": "2308.04892v1",
+  "title": "Transmission and Color-guided Network for Underwater Image Enhancement",
+  "authors": [
+   "Pan Mu",
+   "Jing Fang",
+   "Haotian Qian",
+   "Cong Bai"
+  ],
+  "published": "2023-08-09",
+  "topic": "underwater vision",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2308.04892v1",
+  "sha256": "345074f2df79ca4279b69700df09fdec34914e7109f95d2cad7f02c9ae2b51b5"
  },
  {
   "id": "2311.18814v1",
@@ -549,6 +594,97 @@
   "sha256": "317d29919318588dbdd035fbfa1c490e1a70ce7a610b4ab1213bc5f2aea9198b"
  },
  {
+  "id": "2407.19248v2",
+  "title": "Mamba-UIE: Enhancing Underwater Images with Physical Model Constraint",
+  "authors": [
+   "Song Zhang",
+   "Yuqing Duan",
+   "Daoliang Li",
+   "Ran Zhao"
+  ],
+  "published": "2024-07-27",
+  "topic": "underwater vision",
+  "license": "CC BY-SA 4.0",
+  "url": "https://arxiv.org/pdf/2407.19248v2",
+  "sha256": "e60fa09324c8f3863fe0b73cba87b0fb9bb3da5561e9c57a3eb65061d9454ad1"
+ },
+ {
+  "id": "2408.01293v1",
+  "title": "Underwater Object Detection Enhancement via Channel Stabilization",
+  "authors": [
+   "Muhammad Ali",
+   "Salman Khan"
+  ],
+  "published": "2024-08-02",
+  "topic": "underwater vision",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2408.01293v1",
+  "sha256": "abe0b11421b97fab62692f08047ef13d0537f9990918de4f32da87a88c77d737"
+ },
+ {
+  "id": "2501.16211v1",
+  "title": "UDBE: Unsupervised Diffusion-based Brightness Enhancement in Underwater Images",
+  "authors": [
+   "Tatiana Taís Schein",
+   "Gustavo Pereira de Almeira",
+   "Stephanie Loi Brião",
+   "Rodrigo Andrade de Bem",
+   "Felipe Gomes de Oliveira",
+   "Paulo L. J. Drews-Jr"
+  ],
+  "published": "2025-01-27",
+  "topic": "underwater vision",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2501.16211v1",
+  "sha256": "51184f47faea56d2a8b018bda054cdc0d5bacb4ed0a54f8a3e7ff2fc74288ba7"
+ },
+ {
+  "id": "2512.14760v1",
+  "title": "AquaDiff: Diffusion-Based Underwater Image Enhancement for Addressing Color Distortion",
+  "authors": [
+   "Afrah Shaahid",
+   "Muzammil Behzad"
+  ],
+  "published": "2025-12-15",
+  "topic": "underwater vision",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2512.14760v1",
+  "sha256": "403e33134ea522646a2973dc78a923d5b55cf4ef8d5d63a0544df70a05617911"
+ },
+ {
+  "id": "2601.09652v1",
+  "title": "AquaFeat+: an Underwater Vision Learning-based Enhancement Method for Object Detection, Classification, and Tracking",
+  "authors": [
+   "Emanuel da Costa Silva",
+   "Tatiana Taís Schein",
+   "José David García Ramos",
+   "Eduardo Lawson da Silva",
+   "Stephanie Loi Brião",
+   "Felipe Gomes de Oliveira",
+   "Paulo Lilles Jorge Drews-Jr"
+  ],
+  "published": "2026-01-14",
+  "topic": "underwater vision",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2601.09652v1",
+  "sha256": "33bd20d7fd44e600ff6b02c10f33cdf9ea838972eabcdc7b3cf4c284bb6791dc"
+ },
+ {
+  "id": "2403.15671v1",
+  "title": "Real-Time Reconfiguration and Connectivity Maintenance for AUVs Network Under External Disturbances using Distributed Nonlinear Model Predictive Control",
+  "authors": [
+   "Nhat Minh Nguyen",
+   "Stephen McIlvanna",
+   "Jack Close",
+   "Mien Van"
+  ],
+  "published": "2024-03-23",
+  "topic": "vehicle control",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2403.15671v1",
+  "sha256": "184261ba36bc41efb70e617847a36a02786919d4c92322e66f88b6dade6aadb9"
+ },
+ {
   "id": "2406.09929v1",
   "title": "AUV trajectory optimization with hydrodynamic forces for Icy Moon Exploration",
   "authors": [
@@ -561,6 +697,40 @@
   "license": "CC BY 4.0",
   "url": "https://arxiv.org/pdf/2406.09929v1",
   "sha256": "2cfd359f9f1ff0a1800f59565862a4bc0d8579de1e0600127a7a7b7b6f04da81"
+ },
+ {
+  "id": "2504.14894v3",
+  "title": "Never too Cocky to Cooperate: An FIM and RL-based USV-AUV Collaborative System for Underwater Tasks in Extreme Sea Conditions",
+  "authors": [
+   "Jingzehua Xu",
+   "Guanwen Xie",
+   "Jiwei Tang",
+   "Yimian Ding",
+   "Weiyi Liu",
+   "Junhao Huang",
+   "Shuai Zhang",
+   "Yi Li"
+  ],
+  "published": "2025-04-21",
+  "topic": "vehicle control",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2504.14894v3",
+  "sha256": "d2559dac42098ad831ee02f3550f3ec5fb1c5171b9eb4050b493414b3e2934c6"
+ },
+ {
+  "id": "2509.13257v1",
+  "title": "Safety Critical Model Predictive Control Using Discrete-Time Control Density Functions",
+  "authors": [
+   "Sriram S. K. S. Narayanan",
+   "Sajad Ahmadi",
+   "Javad Mohammadpour Velni",
+   "Umesh Vaidya"
+  ],
+  "published": "2025-09-16",
+  "topic": "vehicle control",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2509.13257v1",
+  "sha256": "bce2b9f446fa11f30ff8eb65245b0ae16e0d429efd74097e02935a88bd469c6e"
  },
  {
   "id": "2602.21259v1",
@@ -578,6 +748,20 @@
   "license": "CC BY 4.0",
   "url": "https://arxiv.org/pdf/2602.21259v1",
   "sha256": "80ec849835473e1834a49bf29e44b43783b14646b413705fb2fa9cd57975af81"
+ },
+ {
+  "id": "2610.04949v1",
+  "title": "A Unified Dynamics Framework for Reinforcement Learning and Classical Control of a Six-DOF Pipeline-Tracking ROV in NVIDIA Isaac Sim",
+  "authors": [
+   "Cheng Siong Chin",
+   "M. Venkateshkumar",
+   "Jianhua Zhang"
+  ],
+  "published": "2026-10-04",
+  "topic": "vehicle control",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2610.04949v1",
+  "sha256": "94d8595728e7c9cef9c02793408b90152bcd3e809b76fb64dc655218c753e6a9"
  },
  {
   "id": "2302.11283v1",
