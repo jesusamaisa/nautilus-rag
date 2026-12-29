@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     chunk_overlap: int = 64
     depth: int = 50  # passages taken from each search
     keyword_weight: float = 1.0
+    translate: bool = True  # search with an English version of questions in other languages
     rerank: bool = True
     reranked: int = 30  # passages the cross-encoder reads
     passages: int = 5  # passages the language model gets
