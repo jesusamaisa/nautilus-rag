@@ -123,7 +123,7 @@
 {"id": "u09", "type": "unanswerable", "split": "dev", "en": "How many people work on board the OSS Ceto?", "tr": "OSS Ceto gemisinde kaç kişi çalışıyor?", "answer": "", "evidence": []}
 {"id": "u10", "type": "unanswerable", "split": "test", "en": "How do wave energy converters produce electricity?", "tr": "Dalga enerjisi dönüştürücüleri nasıl elektrik üretir?", "answer": "", "evidence": []}
 {"id": "u11", "type": "unanswerable", "split": "test", "en": "Which paint keeps barnacles off a ship's hull best?", "tr": "Gemi gövdesini kabuklulardan en iyi hangi boya korur?", "answer": "", "evidence": []}
-{"id": "u12", "type": "unanswerable", "split": "test", "en": "How long does a plastic bottle take to break down in the sea?", "tr": "Bir plastik şişe denizde kaç yılda parçalanır?", "answer": "", "evidence": []}
+{"id": "u12", "type": "unanswerable", "split": "test", "en": "How many hearts does an octopus have?", "tr": "Bir ahtapotun kaç kalbi vardır?", "answer": "", "evidence": []}
 {"id": "u13", "type": "unanswerable", "split": "dev", "en": "What is the legal minimum distance between boats and killer whales in Canada?", "tr": "Kanada'da tekneler ile katil balinalar arasında yasal en az mesafe nedir?", "answer": "", "evidence": []}
 {"id": "u14", "type": "unanswerable", "split": "test", "en": "Which submarine cables cross the Black Sea?", "tr": "Karadeniz'den hangi denizaltı kabloları geçiyor?", "answer": "", "evidence": []}
 {"id": "u15", "type": "unanswerable", "split": "test", "en": "What was the training cost of TabPFN in dollars?", "tr": "TabPFN'i eğitmek kaç dolara mal oldu?", "answer": "", "evidence": []}
