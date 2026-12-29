@@ -39,6 +39,12 @@ DEPTH = 50  # passages every search returns
 RERANKED = 30  # of these, how many the cross-encoder reads
 BUDGET = 2048  # tokens of passages, for comparing passage sizes
 LANGUAGES = ("en", "tr")
+SHORTLIST = (  # also compared behind the complete search
+    ("recursive", 512, 64),
+    ("recursive", 256, 32),
+    ("recursive", 128, 16),
+    ("heading", 256, 32),
+)
 Rankings = dict[str, list[int]]  # question id -> passage numbers, best first
 
 
@@ -184,18 +190,25 @@ def save(name: str, data: Any) -> Path:
     """Write a report."""
     REPORTS.mkdir(exist_ok=True)
     path = REPORTS / f"{name}.json"
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
     return path
 
 
 def chunking_report(model: str = "bge-m3") -> list[dict[str, Any]]:
-    """Compare cutting methods and passage sizes on the development questions."""
+    """Compare cutting methods and passage sizes on the development questions.
+
+    Uses BGE-M3, because the E5 models read at most 512 tokens and would cut the long passages off.
+    """
     questions, targets = select("dev")
     setups = [(m, 512, 0 if m == "semantic" else 64) for m in METHODS]
     setups += [("recursive", s, s // 8) for s in (128, 256, 768, 1024)]
     setups.append(("heading", 256, 32))
+    asked = conditions(questions)
+    reranker = CachedReranker()
     rows = []
-    for method, size, overlap in setups:
+    for setup in setups:
+        method, size, overlap = setup
         index = build(method, size, overlap, model)
         row: dict[str, Any] = {
             "method": method,
@@ -208,6 +221,14 @@ def chunking_report(model: str = "bge-m3") -> list[dict[str, Any]]:
             run = dense(index, questions, language)
             row[language] = means(per_question(index, targets, run))
             row[language]["recall_in_budget"] = round(within_budget(index, targets, run), 4)
+        if setup in SHORTLIST:
+            for name in ("en", "tr_translated"):
+                wording, language = asked[name]
+                both = fuse(dense(index, wording, language), keyword(index, wording, language))
+                run = rerank(index, wording, language, both, reranker)
+                row[f"{name}, hybrid + rerank"] = means(per_question(index, targets, run)) | {
+                    "recall_in_budget": round(within_budget(index, targets, run), 4)
+                }
         rows.append(row)
     save("chunking", {"split": "dev", "questions": len(questions), "budget": BUDGET, "rows": rows})
     return rows
@@ -294,6 +315,7 @@ def search_report(setup: tuple[str, int, int], models: Sequence[str], best: str)
         questions, targets = select(split)
         kinds = {q.id: q.type for q in questions}
         block: dict[str, Any] = {"questions": len(questions)}
+        final = {}
         for name, (asked, language) in conditions(questions).items():
             runs = {}
             for model in models:
@@ -307,10 +329,16 @@ def search_report(setup: tuple[str, int, int], models: Sequence[str], best: str)
                 ordered = rerank(main, asked, language, run, reranker)
                 runs[f"{label} + rerank"] = per_question(main, targets, ordered)
             block[name] = summarise(runs, f"dense {best}")
+            final[name] = np.array([r["recall@5"] for r in runs["hybrid + rerank"].values()])
             block[name]["hybrid + rerank"]["by_type"] = {
                 kind: means({k: r for k, r in runs["hybrid + rerank"].items() if kinds[k] == kind})
                 for kind in dict.fromkeys(kinds.values())
             }
+        gain = final["tr_translated"] - final["tr"]
+        block["recall@5 gained by translating"] = [
+            round(float(gain.mean()), 4),
+            *evaluation.bootstrap(gain),
+        ]
         report[split] = block
     save("search", report)
     return report
