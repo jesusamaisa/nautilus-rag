@@ -50,9 +50,9 @@ def write_index(
     info: dict[str, Any],
 ) -> None:
     """Replace the whole index in one transaction, so readers never see half of it."""
+    connection.execute("CREATE EXTENSION IF NOT EXISTS vector")
+    register_vector(connection)  # before the cursor exists, because a cursor copies the types
     with connection.transaction(), connection.cursor() as cursor:
-        cursor.execute("CREATE EXTENSION IF NOT EXISTS vector")
-        register_vector(connection)
         cursor.execute(SCHEMA.format(dimensions=vectors.shape[1]))
         cursor.executemany(
             "INSERT INTO papers VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
