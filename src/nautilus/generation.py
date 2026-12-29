@@ -1,5 +1,6 @@
 """Ask the running system every question and measure its answers."""
 
+import csv
 import json
 from collections.abc import Iterator, Sequence
 from dataclasses import asdict
@@ -58,6 +59,34 @@ def run(assistant: Assistant, path: Path = ANSWERS) -> None:
 def read(path: Path) -> list[dict[str, Any]]:
     """Rows of a JSON lines file."""
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def export_sample(path: Path, count: int = 30) -> None:
+    """Table with random test answers, their sources and an empty column for a person's verdict."""
+    from nautilus import store
+
+    questions = {q.id: q for q in evaluation.load_questions()}
+    rows = [r for r in read(ANSWERS) if r["split"] == "test"]
+    picks = np.random.default_rng(0).choice(len(rows), size=min(count, len(rows)), replace=False)
+    with store.connect() as connection:
+        texts = {
+            r["id"]: f"{r['paper_id']}, page {r['page']}: {r['text']}"
+            for r in connection.execute("SELECT id, paper_id, page, text FROM chunks").fetchall()
+        }
+    with path.open("w", encoding="utf-8-sig", newline="") as file:
+        table = csv.writer(file, delimiter=";")
+        table.writerow(
+            ["id", "question", "expected", "answer", "cited passages", "verdict", "note"]
+        )
+        for i in sorted(picks):
+            row = rows[i]
+            used = dict.fromkeys(n for s in row["sentences"] for n in s["sources"])
+            sources = "\n\n".join(f"[{n}] {texts[row['passages'][n - 1]]}" for n in used)
+            answer = " ".join(f"{s['text']} {list(s['sources'])}" for s in row["sentences"])
+            expected = questions[row["id"]].answer or "(not in the papers)"
+            table.writerow(
+                [row["id"], row["question"], expected, answer or "(refused)", sources, "", ""]
+            )
 
 
 def share(values: Sequence[bool | float]) -> dict[str, Any]:
