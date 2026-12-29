@@ -1,0 +1,18 @@
+{
+  "device": "CPU",
+  "passages": 2797,
+  "questions": 10,
+  "reranked": 30,
+  "embed": {
+    "median_ms": 47.1,
+    "p95_ms": 76.6
+  },
+  "search": {
+    "median_ms": 15.3,
+    "p95_ms": 29.0
+  },
+  "rerank": {
+    "median_ms": 26342.5,
+    "p95_ms": 32386.5
+  }
+}
