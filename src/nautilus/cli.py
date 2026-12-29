@@ -67,6 +67,34 @@ def ask(
 
 
 @app.command()
+def evaluate(
+    step: Annotated[str, typer.Argument(help="chunking, options, search, latency or answers")],
+) -> None:
+    """Repeat one of the experiments and write its report to reports/."""
+    from nautilus import experiments, generation
+    from nautilus.service import Assistant, Library, open_pool
+
+    setup = (settings.chunk_method, settings.chunk_size, settings.chunk_overlap)
+    if step == "chunking":
+        experiments.chunking_report(settings.embedding)
+    elif step == "options":
+        experiments.options_report(setup, settings.embedding)
+    elif step == "search":
+        experiments.search_report(setup, ("bge-m3", "e5-base", "e5-small"), settings.embedding)
+    elif step in ("latency", "answers"):
+        with open_pool() as pool:
+            assistant = Assistant(Library(pool))
+            if step == "latency":
+                experiments.latency_report(assistant.library)
+                return
+            generation.run(assistant)
+            del assistant  # frees the graphics card for the model that checks the answers
+        generation.report()
+    else:
+        raise typer.BadParameter("unknown step")
+
+
+@app.command()
 def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
     """Start the API and the web page."""
     import uvicorn
