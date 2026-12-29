@@ -152,17 +152,16 @@ def join_lines(lines: list[str]) -> tuple[str, list[Section]]:
 def drop_references(pages: list[list[str]]) -> list[list[str]]:
     """Leave out reference lists: they match many keywords and answer nothing."""
     out, skipping = [], False
-    for lines in pages:
+    for number, lines in enumerate(pages):
         keep = []
+        following_page = pages[number + 1] if number + 1 < len(pages) else []
         for i, line in enumerate(lines):
             if skipping:
                 skipping = not APPENDIX.match(line)
             elif END_MATTER.match(line):
                 # In a table of contents the word is not followed by numbered or dated entries.
-                following = " ".join(lines[i + 1 : i + 8])
-                skipping = bool(re.search(r"\[1\]|\b(?:19|20)\d\d\b", following)) or (
-                    i + 1 == len(lines) and lines is not pages[0]
-                )
+                following = " ".join((lines[i + 1 :] + following_page)[:8])
+                skipping = bool(re.search(r"\[1\]|\b(?:19|20)\d\d\b", following))
             if not skipping:
                 keep.append(line)
         out.append(keep)
