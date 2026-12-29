@@ -193,6 +193,7 @@ def chunking_report(model: str = "bge-m3") -> list[dict[str, Any]]:
     questions, targets = select("dev")
     setups = [(m, 512, 0 if m == "semantic" else 64) for m in METHODS]
     setups += [("recursive", s, s // 8) for s in (128, 256, 768, 1024)]
+    setups.append(("heading", 256, 32))
     rows = []
     for method, size, overlap in setups:
         index = build(method, size, overlap, model)
