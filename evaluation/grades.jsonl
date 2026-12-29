@@ -34,8 +34,8 @@
 {"id": "d17", "language": "tr", "grade": "correct"}
 {"id": "d18", "language": "en", "grade": "correct"}
 {"id": "d18", "language": "tr", "grade": "partial"}
-{"id": "d19", "language": "en", "grade": "correct"}
-{"id": "d19", "language": "tr", "grade": "correct"}
+{"id": "d19", "language": "en", "grade": "partial"}
+{"id": "d19", "language": "tr", "grade": "partial"}
 {"id": "d20", "language": "en", "grade": "correct"}
 {"id": "d20", "language": "tr", "grade": "correct"}
 {"id": "d21", "language": "en", "grade": "correct"}
@@ -139,7 +139,7 @@
 {"id": "d70", "language": "en", "grade": "correct"}
 {"id": "d70", "language": "tr", "grade": "correct"}
 {"id": "d71", "language": "en", "grade": "correct"}
-{"id": "d71", "language": "tr", "grade": "correct"}
+{"id": "d71", "language": "tr", "grade": "partial"}
 {"id": "d72", "language": "en", "grade": "wrong"}
 {"id": "d72", "language": "tr", "grade": "wrong"}
 {"id": "d73", "language": "en", "grade": "correct"}
