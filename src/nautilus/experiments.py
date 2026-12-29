@@ -28,6 +28,7 @@ from nautilus.pipeline import (
     embedder,
     load_documents,
     passage_text,
+    tokenizer,
 )
 
 DEPTH = 50  # passages every search returns
@@ -54,8 +55,9 @@ class Index:
 
     def token_counts(self) -> list[int]:
         """Length of every passage."""
-        tokenizer = embedder(self.model).tokenizer
-        encoded = tokenizer([c.text for c in self.chunks], add_special_tokens=False, verbose=False)
+        encoded = tokenizer()(
+            [c.text for c in self.chunks], add_special_tokens=False, verbose=False
+        )
         return [len(ids) for ids in encoded["input_ids"]]
 
 
