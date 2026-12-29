@@ -1,0 +1,509 @@
+[
+ {
+  "id": "2312.08549v1",
+  "title": "A COLREGs-Compliant Conflict Resolution Strategy for Autonomous Surface Vehicles",
+  "authors": [
+   "Raghav Thakar",
+   "Rajat Agrawal",
+   "Sujit PB"
+  ],
+  "published": "2023-12-13",
+  "topic": "autonomous vessels",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2312.08549v1",
+  "sha256": "3b40ba099613ccabda021edb839c992c24617a1b80cfbef4f3b450239de5c0ec"
+ },
+ {
+  "id": "2402.11799v2",
+  "title": "Decentralized Multi-Robot Navigation for Autonomous Surface Vehicles with Distributional Reinforcement Learning",
+  "authors": [
+   "Xi Lin",
+   "Yewei Huang",
+   "Fanfei Chen",
+   "Brendan Englot"
+  ],
+  "published": "2024-02-19",
+  "topic": "autonomous vessels",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2402.11799v2",
+  "sha256": "115ff1418da4faef86466ac107055b29735164a84e4debb00dd8243ce9b7696d"
+ },
+ {
+  "id": "2405.17657v1",
+  "title": "Robust Perception and Navigation of Autonomous Surface Vehicles in Challenging Environments",
+  "authors": [
+   "Mingi Jeong"
+  ],
+  "published": "2024-05-27",
+  "topic": "autonomous vessels",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2405.17657v1",
+  "sha256": "3697aadf0465e40d62bc2dfb672144ecf4c0d25fb61681694b520dc53782a631"
+ },
+ {
+  "id": "2411.01011v1",
+  "title": "Active Learning-augmented Intention-aware Obstacle Avoidance of Autonomous Surface Vehicles in High-traffic Waters",
+  "authors": [
+   "Mingi Jeong",
+   "Arihant Chadda",
+   "Alberto Quattrini Li"
+  ],
+  "published": "2024-11-01",
+  "topic": "autonomous vessels",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2411.01011v1",
+  "sha256": "16469437d9ca8ee895a2e8dd4c9ab3edefbd3071129a93e1904af80313d4847a"
+ },
+ {
+  "id": "2412.09466v1",
+  "title": "Distributional Reinforcement Learning based Integrated Decision Making and Control for Autonomous Surface Vehicles",
+  "authors": [
+   "Xi Lin",
+   "Paul Szenher",
+   "Yewei Huang",
+   "Brendan Englot"
+  ],
+  "published": "2024-12-12",
+  "topic": "autonomous vessels",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2412.09466v1",
+  "sha256": "08d3678ba6be8fcc235ee98a43dfaadb1961ed4ccb4f9b3971b59f4577bc42ad"
+ },
+ {
+  "id": "2309.12804v1",
+  "title": "Scalable Semantic 3D Mapping of Coral Reefs with Deep Learning",
+  "authors": [
+   "Jonathan Sauder",
+   "Guilhem Banc-Prandi",
+   "Anders Meibom",
+   "Devis Tuia"
+  ],
+  "published": "2023-09-22",
+  "topic": "coral reefs",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2309.12804v1",
+  "sha256": "7219a631dc8af6b376d476c8c8a56cad9da869ac28965b3aac29b87f91c99d2c"
+ },
+ {
+  "id": "2310.01946v1",
+  "title": "CoralVOS: Dataset and Benchmark for Coral Video Segmentation",
+  "authors": [
+   "Zheng Ziqiang",
+   "Xie Yaofeng",
+   "Liang Haixin",
+   "Yu Zhibin",
+   "Sai-Kit Yeung"
+  ],
+  "published": "2023-10-03",
+  "topic": "coral reefs",
+  "license": "CC BY-SA 4.0",
+  "url": "https://arxiv.org/pdf/2310.01946v1",
+  "sha256": "3eb65ed3a3cac4ff70d577266eb41ff779f346be5af602543a4f4e1fd14e77d6"
+ },
+ {
+  "id": "2410.20436v2",
+  "title": "CoralSCOP-LAT: Labeling and Analyzing Tool for Coral Reef Images with Dense Mask",
+  "authors": [
+   "Yuk-Kwan Wong",
+   "Ziqiang Zheng",
+   "Mingzhe Zhang",
+   "David Suggett",
+   "Sai-Kit Yeung"
+  ],
+  "published": "2024-10-27",
+  "topic": "coral reefs",
+  "license": "CC BY-SA 4.0",
+  "url": "https://arxiv.org/pdf/2410.20436v2",
+  "sha256": "a5bfb9d3b37bdbd03bbf2ffc12ded1364aaf03cde357661e9a5d3efb63ef927b"
+ },
+ {
+  "id": "2503.20000v2",
+  "title": "The Coralscapes Dataset: Semantic Scene Understanding in Coral Reefs",
+  "authors": [
+   "Jonathan Sauder",
+   "Viktor Domazetoski",
+   "Guilhem Banc-Prandi",
+   "Gabriela Perna",
+   "Anders Meibom",
+   "Devis Tuia"
+  ],
+  "published": "2025-03-25",
+  "topic": "coral reefs",
+  "license": "CC BY-SA 4.0",
+  "url": "https://arxiv.org/pdf/2503.20000v2",
+  "sha256": "7f65f1f8acb389a2a571a2828dc9255b79e68a3c9eafad100af47a95327be299"
+ },
+ {
+  "id": "2609.12826v1",
+  "title": "CoralscapesV2: Panoptic and Fine-Grained Visual Scene Understanding in Coral Reefs",
+  "authors": [
+   "Jonathan Sauder",
+   "Thomas Ruckli",
+   "Gabrielė Strodomskytė",
+   "Ibrahim Souleiman Abdallah",
+   "Rahma Hassan Abdi",
+   "Djama Goumaneh Awaleh",
+   "Mohamed Houssein Farah",
+   "Moustapha Nour",
+   "Osama Sharhubil Saad",
+   "Mustafa Mohammed Khalafallah Altaib",
+   "Maysoon Kteifan",
+   "Farah Alsoqi",
+   "Eyad Zgool",
+   "Jafar Al-Omari",
+   "Temesgen Gebremeskel Gebreluel",
+   "Zekaria Zekeria Abdulkerim",
+   "Meron Ghirmay",
+   "Teklehaimanot Beraki",
+   "Devis Tuia",
+   "Guilhem Banc-Prandi"
+  ],
+  "published": "2026-09-11",
+  "topic": "coral reefs",
+  "license": "CC BY-SA 4.0",
+  "url": "https://arxiv.org/pdf/2609.12826v1",
+  "sha256": "146932ed32acbae7675b1c7ac8f8d6a273e675e2891ac5779808d5511c1a6e35"
+ },
+ {
+  "id": "2102.09836v1",
+  "title": "The increased wave-induced drift of floating marine litter: A mechanism for the increased wave-induced drift of floating marine litter",
+  "authors": [
+   "R. Calvert",
+   "M. L. McAllister",
+   "C. Whittaker",
+   "A. Raby",
+   "A. G. L. Borthwick",
+   "T. S. van den Bremer"
+  ],
+  "published": "2021-02-19",
+  "topic": "marine debris",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2102.09836v1",
+  "sha256": "3ba58f504bdda5745503cd2ba87c87b45308fdbb86158aa3b77a1f0733bd49ab"
+ },
+ {
+  "id": "2307.02465v1",
+  "title": "Large-scale Detection of Marine Debris in Coastal Areas with Sentinel-2",
+  "authors": [
+   "Marc Rußwurm",
+   "Sushen Jilla Venkatesa",
+   "Devis Tuia"
+  ],
+  "published": "2023-07-05",
+  "topic": "marine debris",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2307.02465v1",
+  "sha256": "852378044f24a5248fa919473ee4658468766f29f3d297c5c682d847320e3bb0"
+ },
+ {
+  "id": "2403.18067v1",
+  "title": "State of the art applications of deep learning within tracking and detecting marine debris: A survey",
+  "authors": [
+   "Zoe Moorton",
+   "Zeyneb Kurt",
+   "Wai Lok Woo"
+  ],
+  "published": "2024-03-26",
+  "topic": "marine debris",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2403.18067v1",
+  "sha256": "a3c086ae4ed77a92982e4785428d071ef240ba7ded452399a7aabcd0a104d234"
+ },
+ {
+  "id": "2310.08397v1",
+  "title": "Assessing Marine Mammal Abundance: A Novel Data Fusion",
+  "authors": [
+   "Erin M. Schliep",
+   "Alan E. Gelfand",
+   "Christopher W. Clark",
+   "Charles M. Mayo",
+   "Brigid McKenna",
+   "Susan E. Parks",
+   "Tina M. Yack",
+   "Robert S. Schick"
+  ],
+  "published": "2023-10-12",
+  "topic": "marine mammals",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2310.08397v1",
+  "sha256": "c1b431cd6115c00301ceb9f05b0cf1b15720136fd1fd0a823b363b6c05ddc6e8"
+ },
+ {
+  "id": "2606.14403v5",
+  "title": "A Deep Zero-Inflated Model of North Atlantic Right Whale Presence To Support Blue Economy Management",
+  "authors": [
+   "Jiaxiang Ji",
+   "Laura Nazzaro",
+   "Ahmed Aziz Ezzat"
+  ],
+  "published": "2026-06-12",
+  "topic": "marine mammals",
+  "license": "CC BY-SA 4.0",
+  "url": "https://arxiv.org/pdf/2606.14403v5",
+  "sha256": "d8e0579135ccd278eea4afecc8b2febdaadc9294d65c54cb042b74eeea42c3f0"
+ },
+ {
+  "id": "2609.01792v1",
+  "title": "Efficient Passive Acoustic Monitoring of Killer Whales Using a Two-Stage Detection and Ecotype Classification Cascade",
+  "authors": [
+   "Daniela Ruiz",
+   "Manuel Castellote",
+   "Zhongqi Miao",
+   "Carl Chalmers",
+   "Bruno Demuro",
+   "Rahul Dodhia",
+   "Pablo Arbelaez",
+   "Juan M. Lavista"
+  ],
+  "published": "2026-09-01",
+  "topic": "marine mammals",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2609.01792v1",
+  "sha256": "4c3fce6253aa2a9281d89df6e68c552f0f6df226b39b2637d85336a24aee1a79"
+ },
+ {
+  "id": "2609.13281v2",
+  "title": "Large-scale bioacoustic detection using semantic segmentation: a deep learning framework applied to fin whale calls in ocean-bottom seismometer recordings",
+  "authors": [
+   "Jocelyn Japnanto",
+   "Alex A. Saoulis",
+   "Miriam Romagosa",
+   "Rita Leitão",
+   "Gabrielle Arrieta",
+   "Mónica A. Silva",
+   "Matthew Graham",
+   "Ana M. G. Ferreira"
+  ],
+  "published": "2026-09-08",
+  "topic": "marine mammals",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2609.13281v2",
+  "sha256": "cda387c7324032126c0e0528e3c0bf631a011a884d7f97649629b79402013760"
+ },
+ {
+  "id": "2307.11583v1",
+  "title": "Simultaneous Planning of Liner Ship Speed Optimization, Fleet Deployment, Scheduling and Cargo Allocation with Container Transshipment",
+  "authors": [
+   "Jasashwi Mandal",
+   "Adrijit Goswami",
+   "Lakshman Thakur",
+   "Manoj Kumar Tiwari"
+  ],
+  "published": "2023-07-21",
+  "topic": "ship energy",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2307.11583v1",
+  "sha256": "b5a4e008a66836c8ef8a450b4db4bb73118086fa53027b1af4a53bb480a3a03d"
+ },
+ {
+  "id": "2310.17913v1",
+  "title": "An Advanced Fuel Efficiency Optimization Model with Fractional Programming",
+  "authors": [
+   "Md Isfakul Anam",
+   "Tuyen Vu"
+  ],
+  "published": "2023-10-27",
+  "topic": "ship energy",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2310.17913v1",
+  "sha256": "8186569f0615658f29233574bfdb5294aabca2e6b725090e7bd9f067cc70e937"
+ },
+ {
+  "id": "2402.02647v2",
+  "title": "A multi-objective optimization framework for reducing the impact of ship noise on marine mammals",
+  "authors": [
+   "Akash Venkateshwaran",
+   "Indu Kant Deo",
+   "Jasmin Jelovica",
+   "Rajeev K. Jaiman"
+  ],
+  "published": "2024-02-05",
+  "topic": "ship energy",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2402.02647v2",
+  "sha256": "e6448fc020f4d48ff150bba1927c1181def3a67e1d8eb2a4eb9f6e670329d75c"
+ },
+ {
+  "id": "2509.11750v1",
+  "title": "Data Fusion and Machine Learning for Ship Fuel Consumption Modelling -- A Case of Bulk Carrier Vessel",
+  "authors": [
+   "Abdella Mohamed",
+   "Xiangyu Hu",
+   "Christian Hendricks"
+  ],
+  "published": "2025-09-15",
+  "topic": "ship energy",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2509.11750v1",
+  "sha256": "03f226a7a1c9285ed302d6d79f0085d96fd8e64341186ad5d68e79e3ce2ed860"
+ },
+ {
+  "id": "2510.08217v1",
+  "title": "FuelCast: Benchmarking Tabular and Temporal Models for Ship Fuel Consumption",
+  "authors": [
+   "Justus Viga",
+   "Penelope Mueck",
+   "Alexander Löser",
+   "Torben Weis"
+  ],
+  "published": "2025-10-09",
+  "topic": "ship energy",
+  "license": "CC BY-SA 4.0",
+  "url": "https://arxiv.org/pdf/2510.08217v1",
+  "sha256": "5300e7bc38f24d8150f98c84ed0fa8d09cffe3614897e0108310a09054d36018"
+ },
+ {
+  "id": "2504.10974v3",
+  "title": "Self-Supervised Enhancement of Forward-Looking Sonar Images: Bridging Cross-Modal Degradation Gaps through Feature Space Transformation and Multi-Frame Fusion",
+  "authors": [
+   "Zhisheng Zhang",
+   "Peng Zhang",
+   "Fengxiang Wang",
+   "Liangli Ma",
+   "Fuchun Sun"
+  ],
+  "published": "2025-04-15",
+  "topic": "sonar",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2504.10974v3",
+  "sha256": "b2973fe829ced4350ea1c6242fead6a2dc2a53ed4207780375691e8976b528e0"
+ },
+ {
+  "id": "2510.03353v1",
+  "title": "Sonar Image Datasets: A Comprehensive Survey of Resources, Challenges, and Applications",
+  "authors": [
+   "Larissa S. Gomes",
+   "Gustavo P. Almeida",
+   "Bryan U. Moreira",
+   "Marco Quiroz",
+   "Breno Xavier",
+   "Lucas Soares",
+   "Stephanie L. Brião",
+   "Felipe G. Oliveira",
+   "Paulo L. J. Drews-Jr"
+  ],
+  "published": "2025-10-02",
+  "topic": "sonar",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2510.03353v1",
+  "sha256": "a855e7e9a7ddb84dbff7ef6e12a507b9fedefb44e0773eec0c8a5bc3714d9ce1"
+ },
+ {
+  "id": "2402.07556v1",
+  "title": "Digital Twins Below the Surface: Enhancing Underwater Teleoperation",
+  "authors": [
+   "Favour O. Adetunji",
+   "Niamh Ellis",
+   "Maria Koskinopoulou",
+   "Ignacio Carlucho",
+   "Yvan R. Petillot"
+  ],
+  "published": "2024-02-12",
+  "topic": "underwater navigation",
+  "license": "CC BY-SA 4.0",
+  "url": "https://arxiv.org/pdf/2402.07556v1",
+  "sha256": "5b8eaa4b92fff61bfbdba48c4bb381c5cff3e661fb85966730b7b32a875dc283"
+ },
+ {
+  "id": "2604.04642v1",
+  "title": "WaterSplat-SLAM: Photorealistic Monocular SLAM in Underwater Environment",
+  "authors": [
+   "Kangxu Wang",
+   "Shaofeng Zou",
+   "Chenxing Jiang",
+   "Yixiang Dai",
+   "Siang Chen",
+   "Shaojie Shen",
+   "Guijin Wang"
+  ],
+  "published": "2026-04-06",
+  "topic": "underwater navigation",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2604.04642v1",
+  "sha256": "3f3a408a7e32180e5bbebe30d0af0a55313ab24ca736adec04167172007353c2"
+ },
+ {
+  "id": "2311.18814v1",
+  "title": "Is Underwater Image Enhancement All Object Detectors Need?",
+  "authors": [
+   "Yudong Wang",
+   "Jichang Guo",
+   "Wanru He",
+   "Huan Gao",
+   "Huihui Yue",
+   "Zenan Zhang",
+   "Chongyi Li"
+  ],
+  "published": "2023-11-30",
+  "topic": "underwater vision",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2311.18814v1",
+  "sha256": "317d29919318588dbdd035fbfa1c490e1a70ce7a610b4ab1213bc5f2aea9198b"
+ },
+ {
+  "id": "2406.09929v1",
+  "title": "AUV trajectory optimization with hydrodynamic forces for Icy Moon Exploration",
+  "authors": [
+   "Lukas Rust",
+   "Shubham Vyas",
+   "Bilal Wehbe"
+  ],
+  "published": "2024-06-14",
+  "topic": "vehicle control",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2406.09929v1",
+  "sha256": "2cfd359f9f1ff0a1800f59565862a4bc0d8579de1e0600127a7a7b7b6f04da81"
+ },
+ {
+  "id": "2302.11283v1",
+  "title": "Asynchronous Trajectory Matching-Based Multimodal Maritime Data Fusion for Vessel Traffic Surveillance in Inland Waterways",
+  "authors": [
+   "Yu Guo",
+   "Ryan Wen Liu",
+   "Jingxiang Qu",
+   "Yuxu Lu",
+   "Fenghua Zhu",
+   "Yisheng Lv"
+  ],
+  "published": "2023-02-22",
+  "topic": "vessel traffic",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2302.11283v1",
+  "sha256": "dad356768f5577ae9cd0f59bf228b19b56ec89ae13a38b94f2d755262813ed1e"
+ },
+ {
+  "id": "2602.08482v2",
+  "title": "CLEAR: A Knowledge-Centric Vessel Trajectory Analysis Platform",
+  "authors": [
+   "Hengyu Liu",
+   "Tianyi Li",
+   "Haoyu Wang",
+   "Kristian Torp",
+   "Yushuai Li",
+   "Tiancheng Zhang",
+   "Torben Bach Pedersen",
+   "Christian S. Jensen"
+  ],
+  "published": "2026-02-09",
+  "topic": "vessel traffic",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2602.08482v2",
+  "sha256": "65de45b7f01b6405a27af58272bf24c3422100d22fa4ceb4f0e4b09d38afc79e"
+ },
+ {
+  "id": "2605.26524v1",
+  "title": "CmIVTP: Cross-modal Interaction-based Vessel Trajectory Prediction for Maritime Intelligence",
+  "authors": [
+   "Yuxu Lu",
+   "Dong Yang",
+   "Xiaoyu Li",
+   "Mengwei Bao",
+   "Congcong Zhao"
+  ],
+  "published": "2026-05-26",
+  "topic": "vessel traffic",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2605.26524v1",
+  "sha256": "750e3f58b718911ea395df9d63a63aceef2a9e1bf5465b72f429058288aad0d8"
+ }
+]
