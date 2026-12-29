@@ -1,0 +1,161 @@
+"""Ask the running system every question and measure its answers."""
+
+import json
+from collections.abc import Iterator, Sequence
+from dataclasses import asdict
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from nautilus import evaluation
+from nautilus.answer import Sentence
+from nautilus.config import REPORTS, settings
+from nautilus.evaluation import Question
+from nautilus.pipeline import load_documents
+from nautilus.service import Assistant
+
+ANSWERS = REPORTS / "answers.jsonl"
+GRADES = evaluation.QUESTIONS.parent / "grades.jsonl"
+SUPPORTED = 0.5  # entailment probability from which a sentence counts as supported
+
+
+def collect(assistant: Assistant, questions: Sequence[Question]) -> Iterator[dict[str, Any]]:
+    """Answer every question in both languages."""
+    for question in questions:
+        for language in ("en", "tr"):
+            answer = assistant.ask(question.text(language), language=language)
+            yield {
+                "id": question.id,
+                "language": language,
+                "type": question.type,
+                "split": question.split,
+                "question": question.text(language),
+                "answered": answer.answered,
+                "sentences": [asdict(s) for s in answer.sentences] if answer.answered else [],
+                "passages": [p.chunk_id for p in answer.passages],
+                "relevance": round(answer.passages[0].relevance, 4),
+                "seconds": answer.seconds,
+                "tokens": asdict(answer.usage),
+            }
+
+
+def run(assistant: Assistant, path: Path = ANSWERS) -> None:
+    """Write all answers; an interrupted run continues where it stopped."""
+    done = set()
+    if path.exists():
+        done = {(r["id"], r["language"]) for r in read(path)}
+    path.parent.mkdir(exist_ok=True)
+    questions = evaluation.load_questions()
+    todo = [q for q in questions if any((q.id, lang) not in done for lang in ("en", "tr"))]
+    with path.open("a", encoding="utf-8", newline="\n") as file:
+        for row in collect(assistant, todo):
+            if (row["id"], row["language"]) not in done:
+                file.write(json.dumps(row, ensure_ascii=False) + "\n")
+                file.flush()
+
+
+def read(path: Path) -> list[dict[str, Any]]:
+    """Rows of a JSON lines file."""
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def share(values: Sequence[bool | float]) -> dict[str, Any]:
+    """A rate with its interval and the number of cases behind it."""
+    data = np.array(values, dtype=float)
+    if not len(data):
+        return {"value": None, "n": 0}
+    return {
+        "value": round(float(data.mean()), 4),
+        "interval": evaluation.bootstrap(data),
+        "n": len(data),
+    }
+
+
+def summarise(rows: Sequence[dict[str, Any]], chunks: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Refusals, citations, speed and tokens for one group of answers.
+
+    ``chunks`` are the stored passages, by id, with paper, position and text.
+    """
+    from nautilus.faithfulness import SupportChecker
+
+    checker = SupportChecker()
+    documents = load_documents()
+    questions = {q.id: q for q in evaluation.load_questions()}
+    has_answer = [r for r in rows if r["type"] != "unanswerable"]
+    no_answer = [r for r in rows if r["type"] == "unanswerable"]
+    cited, supported, gold = [], [], []
+    for row in has_answer:
+        if not row["answered"]:
+            continue
+        passages = [chunks[i] for i in row["passages"]]
+        parts = [Sentence(s["text"], tuple(s["sources"])) for s in row["sentences"]]
+        support = checker.check(parts, [p["text"] for p in passages])
+        row["support"] = [round(float(v), 3) for v in support]
+        cited += [bool(s.sources) for s in parts]
+        supported += [v >= SUPPORTED for v in support]
+        used = {n for s in parts for n in s.sources}
+        spans = [
+            (p["paper_id"], p["char_start"], p["char_end"])
+            for i, p in enumerate(passages, 1)
+            if i in used
+        ]
+        target = evaluation.locate(questions[row["id"]], documents)
+        gold.append(float(np.isfinite(evaluation.fact_ranks(spans, target)).mean()))
+    total = [r["seconds"]["total"] for r in rows if r["answered"]]
+    return {
+        "answered_when_possible": share([r["answered"] for r in has_answer]),
+        "refused_when_impossible": share([not r["answered"] for r in no_answer]),
+        "sentences_with_source": share(cited),
+        "sentences_supported_by_source": share(supported),
+        "facts_cited_from_gold_passage": share(gold),
+        "seconds_median": round(float(np.median(total)), 2),
+        "seconds_p95": round(float(np.percentile(total, 95)), 2),
+        "prompt_tokens_mean": round(
+            float(np.mean([r["tokens"]["prompt_tokens"] for r in rows if r["answered"]]))
+        ),
+        "answer_tokens_mean": round(
+            float(np.mean([r["tokens"]["answer_tokens"] for r in rows if r["answered"]]))
+        ),
+    }
+
+
+def report() -> dict[str, Any]:
+    """Summaries per split and language, plus the manual grades when they exist."""
+    from nautilus import store
+    from nautilus.experiments import save
+
+    with store.connect() as connection:
+        chunks = connection.execute(
+            "SELECT id, paper_id, char_start, char_end, text FROM chunks ORDER BY id"
+        ).fetchall()
+    rows = read(ANSWERS)
+    out: dict[str, Any] = {"model": settings.llm, "min_relevance": settings.min_relevance}
+    for split in ("dev", "test"):
+        out[split] = {
+            language: summarise(
+                [r for r in rows if r["split"] == split and r["language"] == language], chunks
+            )
+            for language in ("en", "tr")
+        }
+    if GRADES.exists():
+        grades = {(g["id"], g["language"]): g["grade"] for g in read(GRADES)}
+        for split in ("dev", "test"):
+            for language in ("en", "tr"):
+                marked = [
+                    grades[r["id"], language]
+                    for r in rows
+                    if r["split"] == split
+                    and r["language"] == language
+                    and (r["id"], language) in grades
+                ]
+                out[split][language]["grades"] = {
+                    grade: marked.count(grade) for grade in ("correct", "partial", "wrong")
+                }
+    save("answers", out)
+    ANSWERS.write_text(
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),
+        encoding="utf-8",
+        newline="\n",
+    )
+    return out
