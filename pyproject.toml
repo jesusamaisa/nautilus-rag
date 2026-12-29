@@ -66,4 +66,5 @@ ignore = ["SIM905"]
 testpaths = ["tests"]
 markers = [
     "db: needs PostgreSQL with pgvector (docker compose up -d db)",
+    "papers: needs the downloaded papers (nautilus download)",
 ]
