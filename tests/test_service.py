@@ -63,6 +63,8 @@ class FakeModel:
 
     def chat(self, messages, limit=700):
         self.prompts.append(messages)
+        if "Translate" in messages[0]["content"]:
+            return "What draws the sea floor?", Usage()
         return "How does side-scan sonar work?\n", Usage()
 
     def available(self):
@@ -159,7 +161,14 @@ def test_follow_up_is_rewritten_before_the_search(client):
         "/api/v1/ask", json={"question": "How does it work?", "history": history}
     ).json()
     assert body["question"] == "How does side-scan sonar work?"
-    assert "rewrite" in body["seconds"]
+    assert "prepare" in body["seconds"]
+
+
+def test_turkish_question_is_searched_in_english(client, assistant):
+    body = client.post("/api/v1/ask", json={"question": "Deniz tabanını ne çizer?"}).json()
+    assert body["passages"][0]["text"] == TEXTS[0][1]
+    # The model still sees the question as it was asked.
+    assert assistant.model.prompts[-1][-1]["content"].endswith("Deniz tabanını ne çizer?")
 
 
 def test_search_can_be_limited_to_a_paper(client):
