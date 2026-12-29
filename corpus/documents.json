@@ -389,6 +389,53 @@
   "sha256": "a855e7e9a7ddb84dbff7ef6e12a507b9fedefb44e0773eec0c8a5bc3714d9ce1"
  },
  {
+  "id": "2610.23759v2",
+  "title": "A Paired RGB-Sonar Dataset for Fish Monitoring with Consumer Sonar",
+  "authors": [
+   "Mourad Derbedrosian",
+   "Michael Hobley",
+   "Pietro Perona"
+  ],
+  "published": "2026-10-16",
+  "topic": "sonar",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2610.23759v2",
+  "sha256": "0d85ffcc1cb07b95e589c84bd6abae0ec283065dc25367c22932c463864477ef"
+ },
+ {
+  "id": "2401.10021v1",
+  "title": "Interference Cancellation for UWA Random Access Data Packet Transmission",
+  "authors": [
+   "Yuriy Zakharov",
+   "Lu Shen",
+   "Benjamin Henson",
+   "Nils Morozs",
+   "Paul D. Mitchell"
+  ],
+  "published": "2024-01-18",
+  "topic": "underwater acoustics",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2401.10021v1",
+  "sha256": "6b7ecc108761015548a0943c0cb50a33d30fb063b836cccfaf693176d64e54a5"
+ },
+ {
+  "id": "2209.06332v1",
+  "title": "Mapless Navigation of a Hybrid Aerial Underwater Vehicle with Deep Reinforcement Learning Through Environmental Generalization",
+  "authors": [
+   "Ricardo B. Grando",
+   "Junior C. de Jesus",
+   "Victor A. Kich",
+   "Alisson H. Kolling",
+   "Rodrigo S. Guerra",
+   "Paulo L. J. Drews-Jr"
+  ],
+  "published": "2022-09-13",
+  "topic": "underwater navigation",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2209.06332v1",
+  "sha256": "1d093ba550495782912d151ce080ac84878c7ba91ee56c7bb96982398b8ce5f9"
+ },
+ {
   "id": "2402.07556v1",
   "title": "Digital Twins Below the Surface: Enhancing Underwater Teleoperation",
   "authors": [
@@ -403,6 +450,38 @@
   "license": "CC BY-SA 4.0",
   "url": "https://arxiv.org/pdf/2402.07556v1",
   "sha256": "5b8eaa4b92fff61bfbdba48c4bb381c5cff3e661fb85966730b7b32a875dc283"
+ },
+ {
+  "id": "2407.13159v1",
+  "title": "Attenuation-Aware Weighted Optical Flow with Medium Transmission Map for Learning-based Visual Odometry in Underwater terrain",
+  "authors": [
+   "Bach Nguyen Gia",
+   "Chanh Minh Tran",
+   "Kamioka Eiji",
+   "Tan Phan Xuan"
+  ],
+  "published": "2024-07-18",
+  "topic": "underwater navigation",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2407.13159v1",
+  "sha256": "9e6409ed053cd7575e1bd937b045ae5cf23df9af9c641f9a8563933e5f164cd0"
+ },
+ {
+  "id": "2503.01434v1",
+  "title": "RUSSO: Robust Underwater SLAM with Sonar Optimization against Visual Degradation",
+  "authors": [
+   "Shu Pan",
+   "Ziyang Hong",
+   "Zhangrui Hu",
+   "Xiandong Xu",
+   "Wenjie Lu",
+   "Liang Hu"
+  ],
+  "published": "2025-03-03",
+  "topic": "underwater navigation",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2503.01434v1",
+  "sha256": "ecd983d3f87c0b9f7de69dea5d12b60c202ef89b6f6711dbd37a0c539726b758"
  },
  {
   "id": "2604.04642v1",
@@ -421,6 +500,35 @@
   "license": "CC BY 4.0",
   "url": "https://arxiv.org/pdf/2604.04642v1",
   "sha256": "3f3a408a7e32180e5bbebe30d0af0a55313ab24ca736adec04167172007353c2"
+ },
+ {
+  "id": "2103.07138v2",
+  "title": "UIEC^2-Net: CNN-based Underwater Image Enhancement Using Two Color Space",
+  "authors": [
+   "Yudong Wang",
+   "Jichang Guo",
+   "Huan Gao",
+   "Huihui Yue"
+  ],
+  "published": "2021-03-12",
+  "topic": "underwater vision",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2103.07138v2",
+  "sha256": "5d3907b828fd089ac5dee6f06f27c1366b9738264c47dc47b3ba7ecb8e874e87"
+ },
+ {
+  "id": "2209.13091v2",
+  "title": "WaterNeRF: Neural Radiance Fields for Underwater Scenes",
+  "authors": [
+   "Advaith Venkatramanan Sethuraman",
+   "Manikandasriram Srinivasan Ramanagopal",
+   "Katherine A. Skinner"
+  ],
+  "published": "2022-09-27",
+  "topic": "underwater vision",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2209.13091v2",
+  "sha256": "0e6a2d3922fdc0d28e32e9513d998daf9fc5ecb89abcbe963756e0f74f827aeb"
  },
  {
   "id": "2311.18814v1",
@@ -453,6 +561,23 @@
   "license": "CC BY 4.0",
   "url": "https://arxiv.org/pdf/2406.09929v1",
   "sha256": "2cfd359f9f1ff0a1800f59565862a4bc0d8579de1e0600127a7a7b7b6f04da81"
+ },
+ {
+  "id": "2602.21259v1",
+  "title": "Cross domain Persistent Monitoring for Hybrid Aerial Underwater Vehicles",
+  "authors": [
+   "Ricardo B. Grando",
+   "Victor A. Kich",
+   "Alisson H. Kolling",
+   "Junior C. D. Jesus",
+   "Rodrigo S. Guerra",
+   "Paulo L. J. Drews-Jr"
+  ],
+  "published": "2026-02-23",
+  "topic": "vehicle control",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2602.21259v1",
+  "sha256": "80ec849835473e1834a49bf29e44b43783b14646b413705fb2fa9cd57975af81"
  },
  {
   "id": "2302.11283v1",
@@ -489,6 +614,24 @@
   "license": "CC BY 4.0",
   "url": "https://arxiv.org/pdf/2602.08482v2",
   "sha256": "65de45b7f01b6405a27af58272bf24c3422100d22fa4ceb4f0e4b09d38afc79e"
+ },
+ {
+  "id": "2602.11890v1",
+  "title": "Data-Driven Trajectory Imputation for Vessel Mobility Analysis",
+  "authors": [
+   "Giannis Spiliopoulos",
+   "Alexandros Troupiotis-Kapeliaris",
+   "Kostas Patroumpas",
+   "Nikolaos Liapis",
+   "Dimitrios Skoutas",
+   "Dimitris Zissis",
+   "Nikos Bikakis"
+  ],
+  "published": "2026-02-12",
+  "topic": "vessel traffic",
+  "license": "CC BY 4.0",
+  "url": "https://arxiv.org/pdf/2602.11890v1",
+  "sha256": "74afe57ef32f921d3fd5168d9dcf7594c9659885642e63fc6fbb87be6e67ea1d"
  },
  {
   "id": "2605.26524v1",
