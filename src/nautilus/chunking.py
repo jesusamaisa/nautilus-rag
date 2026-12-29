@@ -14,7 +14,7 @@ from nautilus.parsing import Document
 
 Span = tuple[int, int]
 Encoder = Callable[[list[str]], np.ndarray]
-SENTENCE_END = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[\"'(\[]?[A-Z0-9])|\n+")
+SENTENCE_END = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[\"'(\[]?[A-ZÇĞİÖŞÜ0-9])|\n+")
 ABBREVIATION = re.compile(
     r"(?:\b(?:Fig|Figs|Eq|Eqs|Sec|Tab|Ref|Refs|Dr|Prof|vs|cf|al|approx|No|resp)|e\.g|i\.e|\b[A-Z])\.$"
 )
