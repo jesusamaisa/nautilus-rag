@@ -66,5 +66,4 @@ ignore = ["SIM905"]
 testpaths = ["tests"]
 markers = [
     "db: needs PostgreSQL with pgvector (docker compose up -d db)",
-    "models: downloads and runs the embedding models",
 ]
