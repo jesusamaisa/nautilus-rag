@@ -68,10 +68,12 @@ def ask(
 
 @app.command()
 def evaluate(
-    step: Annotated[str, typer.Argument(help="chunking, options, search, latency or answers")],
+    step: Annotated[
+        str, typer.Argument(help="chunking, options, search, latency, answers or sample")
+    ],
 ) -> None:
     """Repeat one of the experiments and write its report to reports/."""
-    from nautilus import experiments, generation
+    from nautilus import evaluation, experiments, generation
     from nautilus.service import Assistant, Library, open_pool
 
     setup = (settings.chunk_method, settings.chunk_size, settings.chunk_overlap)
@@ -90,6 +92,8 @@ def evaluate(
             generation.run(assistant)
             del assistant  # frees the graphics card for the model that checks the answers
         generation.report()
+    elif step == "sample":
+        generation.export_sample(evaluation.QUESTIONS.parent / "human_check.csv")
     else:
         raise typer.BadParameter("unknown step")
 
