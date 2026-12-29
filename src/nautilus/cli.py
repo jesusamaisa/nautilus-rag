@@ -69,13 +69,14 @@ def ask(
 @app.command()
 def evaluate(
     step: Annotated[
-        str, typer.Argument(help="chunking, options, search, latency, answers or sample")
+        str, typer.Argument(help="chunking, options, search, latency, answers, sample or agreement")
     ],
 ) -> None:
     """Repeat one of the experiments and write its report to reports/."""
     from nautilus import evaluation, experiments, generation
     from nautilus.service import Assistant, Library, open_pool
 
+    human_check = evaluation.QUESTIONS.parent / "human_check.csv"
     setup = (settings.chunk_method, settings.chunk_size, settings.chunk_overlap)
     if step == "chunking":
         experiments.chunking_report()
@@ -93,7 +94,12 @@ def evaluate(
             del assistant  # frees the graphics card for the model that checks the answers
         generation.report()
     elif step == "sample":
-        generation.export_sample(evaluation.QUESTIONS.parent / "human_check.csv")
+        if human_check.exists():
+            raise typer.BadParameter(f"{human_check} exists; delete it to draw a new sample")
+        generation.export_sample(human_check)
+    elif step == "agreement":
+        for name, value in generation.agreement(human_check).items():
+            typer.echo(f"{name}: {value}")
     else:
         raise typer.BadParameter("unknown step")
 
