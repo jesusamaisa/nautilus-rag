@@ -13,7 +13,7 @@ from nautilus.config import QUESTIONS
 from nautilus.parsing import Document
 
 TYPES = ("direct", "multi_document", "comparison", "unanswerable")
-METRICS = ("recall@1", "recall@5", "recall@10", "mrr", "ndcg@10", "paper_recall@5")
+METRICS = ("recall@1", "recall@5", "recall@8", "recall@10", "mrr", "ndcg@10", "paper_recall@5")
 
 
 @dataclass(frozen=True)
@@ -118,6 +118,7 @@ def score(ranked: Sequence[tuple[str, int, int]], target: Target) -> dict[str, f
     return {
         "recall@1": float((ranks <= 1).mean()),
         "recall@5": float((ranks <= 5).mean()),
+        "recall@8": float((ranks <= 8).mean()),
         "recall@10": float((ranks <= 10).mean()),
         "mrr": float(1 / ranks.min()) if np.isfinite(ranks.min()) else 0.0,
         "ndcg@10": float(gains / ideal),
