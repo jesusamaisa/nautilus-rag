@@ -25,15 +25,29 @@ class EmbeddingSpec:
 
 # Revisions are pinned so that the index and the reports stay reproducible.
 EMBEDDINGS = {
-    "bge-m3": EmbeddingSpec("BAAI/bge-m3", "5617a9f61b02", 1024, 8192, "cls"),
+    "bge-m3": EmbeddingSpec(
+        "BAAI/bge-m3", "5617a9f61b028005a4858fdac845db406aefb181", 1024, 8192, "cls"
+    ),
     "e5-base": EmbeddingSpec(
-        "intfloat/multilingual-e5-base", "d12875059715", 768, 512, "mean", "query: ", "passage: "
+        "intfloat/multilingual-e5-base",
+        "d128750597153bb5987e10b1c3493a34e5a4502a",
+        768,
+        512,
+        "mean",
+        "query: ",
+        "passage: ",
     ),
     "e5-small": EmbeddingSpec(
-        "intfloat/multilingual-e5-small", "614241f622f5", 384, 512, "mean", "query: ", "passage: "
+        "intfloat/multilingual-e5-small",
+        "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        384,
+        512,
+        "mean",
+        "query: ",
+        "passage: ",
     ),
 }
-RERANKER = ("BAAI/bge-reranker-v2-m3", "953dc6f6f85a")
+RERANKER = ("BAAI/bge-reranker-v2-m3", "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e")
 
 
 def pick_device(name: str = "") -> torch.device:
