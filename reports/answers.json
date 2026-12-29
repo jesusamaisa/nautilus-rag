@@ -1,0 +1,266 @@
+{
+  "model": "qwen3.5:4b",
+  "min_relevance": 0.002,
+  "dev": {
+    "en": {
+      "answered_when_possible": {
+        "value": 0.9211,
+        "interval": [
+          0.8158,
+          1.0
+        ],
+        "n": 38
+      },
+      "refused_when_impossible": {
+        "value": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "sentences_with_source": {
+        "value": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "n": 58
+      },
+      "sentences_supported_by_source": {
+        "value": 0.6552,
+        "interval": [
+          0.5345,
+          0.7759
+        ],
+        "n": 58
+      },
+      "facts_cited_from_gold_passage": {
+        "value": 0.8286,
+        "interval": [
+          0.7,
+          0.9429
+        ],
+        "n": 35
+      },
+      "seconds_median": 2.18,
+      "seconds_p95": 4.22,
+      "prompt_tokens_mean": 2072,
+      "answer_tokens_mean": 47,
+      "read_by_grader": {
+        "answerable": {
+          "correct": 28,
+          "wrong": 3,
+          "refused": 3,
+          "partial": 4
+        },
+        "correct": {
+          "value": 0.7368,
+          "interval": [
+            0.5789,
+            0.8684
+          ],
+          "n": 38
+        },
+        "unanswerable": {
+          "correct": 5
+        }
+      }
+    },
+    "tr": {
+      "answered_when_possible": {
+        "value": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "n": 38
+      },
+      "refused_when_impossible": {
+        "value": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "sentences_with_source": {
+        "value": 0.9861,
+        "interval": [
+          0.9583,
+          1.0
+        ],
+        "n": 72
+      },
+      "sentences_supported_by_source": {
+        "value": 0.5972,
+        "interval": [
+          0.4861,
+          0.7083
+        ],
+        "n": 72
+      },
+      "facts_cited_from_gold_passage": {
+        "value": 0.7105,
+        "interval": [
+          0.5789,
+          0.8289
+        ],
+        "n": 38
+      },
+      "seconds_median": 2.94,
+      "seconds_p95": 6.33,
+      "prompt_tokens_mean": 2084,
+      "answer_tokens_mean": 72,
+      "read_by_grader": {
+        "answerable": {
+          "partial": 8,
+          "correct": 25,
+          "wrong": 5
+        },
+        "correct": {
+          "value": 0.6579,
+          "interval": [
+            0.5,
+            0.7895
+          ],
+          "n": 38
+        },
+        "unanswerable": {
+          "correct": 5
+        }
+      }
+    }
+  },
+  "test": {
+    "en": {
+      "answered_when_possible": {
+        "value": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "n": 76
+      },
+      "refused_when_impossible": {
+        "value": 0.9091,
+        "interval": [
+          0.7273,
+          1.0
+        ],
+        "n": 11
+      },
+      "sentences_with_source": {
+        "value": 0.9877,
+        "interval": [
+          0.9691,
+          1.0
+        ],
+        "n": 162
+      },
+      "sentences_supported_by_source": {
+        "value": 0.6235,
+        "interval": [
+          0.5494,
+          0.6975
+        ],
+        "n": 162
+      },
+      "facts_cited_from_gold_passage": {
+        "value": 0.75,
+        "interval": [
+          0.6579,
+          0.8355
+        ],
+        "n": 76
+      },
+      "seconds_median": 2.29,
+      "seconds_p95": 4.99,
+      "prompt_tokens_mean": 2050,
+      "answer_tokens_mean": 59,
+      "read_by_grader": {
+        "answerable": {
+          "correct": 70,
+          "partial": 5,
+          "wrong": 1
+        },
+        "correct": {
+          "value": 0.9211,
+          "interval": [
+            0.8553,
+            0.9737
+          ],
+          "n": 76
+        },
+        "unanswerable": {
+          "correct": 11
+        }
+      }
+    },
+    "tr": {
+      "answered_when_possible": {
+        "value": 0.9868,
+        "interval": [
+          0.9605,
+          1.0
+        ],
+        "n": 76
+      },
+      "refused_when_impossible": {
+        "value": 0.7273,
+        "interval": [
+          0.4545,
+          1.0
+        ],
+        "n": 11
+      },
+      "sentences_with_source": {
+        "value": 0.9662,
+        "interval": [
+          0.9324,
+          0.9932
+        ],
+        "n": 148
+      },
+      "sentences_supported_by_source": {
+        "value": 0.6689,
+        "interval": [
+          0.5946,
+          0.7432
+        ],
+        "n": 148
+      },
+      "facts_cited_from_gold_passage": {
+        "value": 0.7133,
+        "interval": [
+          0.62,
+          0.8
+        ],
+        "n": 75
+      },
+      "seconds_median": 3.06,
+      "seconds_p95": 6.65,
+      "prompt_tokens_mean": 2066,
+      "answer_tokens_mean": 78,
+      "read_by_grader": {
+        "answerable": {
+          "correct": 57,
+          "partial": 12,
+          "wrong": 6,
+          "refused": 1
+        },
+        "correct": {
+          "value": 0.75,
+          "interval": [
+            0.6447,
+            0.8421
+          ],
+          "n": 76
+        },
+        "unanswerable": {
+          "correct": 11
+        }
+      }
+    }
+  }
+}
