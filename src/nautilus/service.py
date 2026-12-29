@@ -13,11 +13,14 @@ from psycopg_pool import ConnectionPool
 
 from nautilus import store
 from nautilus.answer import (
+    FOLLOW_UP,
     REFUSAL,
+    TRANSLATE,
     Passage,
     Sentence,
     build_messages,
     detect_language,
+    first_line,
     is_refusal,
     split_reply,
 )
@@ -26,9 +29,6 @@ from nautilus.config import settings
 from nautilus.fusion import reciprocal_rank_fusion, top
 from nautilus.llm import Ollama, Usage
 from nautilus.models import Embedder, Reranker
-
-FOLLOW_UP = """Rewrite the last question so that it can be understood without the conversation. \
-Keep its language. Reply with the question only."""
 
 
 class IndexMissing(RuntimeError):
@@ -152,8 +152,15 @@ class Assistant:
             ],
             limit=120,
         )
-        reply = reply.strip().splitlines()[0].strip('" ') if reply.strip() else ""
-        return reply or question
+        return first_line(reply) or question
+
+    def translate(self, question: str) -> str:
+        """English version of a question, because the papers are in English."""
+        reply, _ = self.model.chat(
+            [{"role": "system", "content": TRANSLATE}, {"role": "user", "content": question}],
+            limit=120,
+        )
+        return first_line(reply) or question
 
     def stream(
         self,
@@ -166,10 +173,11 @@ class Assistant:
         start = time.perf_counter()
         language = language or detect_language(question)
         full = self.standalone(question, history)
-        rewritten = time.perf_counter()
-        passages, seconds = self.library.search(full, papers=papers)
-        if history:
-            seconds = {"rewrite": rewritten - start, **seconds}
+        query = self.translate(full) if language != "en" and settings.translate else full
+        prepared = time.perf_counter()
+        passages, seconds = self.library.search(query, papers=papers)
+        if query != question:
+            seconds = {"prepare": prepared - start, **seconds}
         parts: list[str] = []
         usage = Usage()
         relevant = not self.library.reranker or (
