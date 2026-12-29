@@ -62,7 +62,12 @@ class Answer:
 class Library:
     """Search over the stored papers."""
 
-    def __init__(self, pool: ConnectionPool) -> None:
+    def __init__(
+        self,
+        pool: ConnectionPool,
+        embedder: Embedder | None = None,
+        reranker: Reranker | None = None,
+    ) -> None:
         """Read the passages for the keyword index and load the models the index was built with."""
         self.pool = pool
         with pool.connection() as connection:
@@ -84,8 +89,8 @@ class Library:
         ]
         self.owner = np.array([r["paper_id"] for r in self.rows])
         self.bm25 = BM25(self.texts)
-        self.embedder = Embedder(self.info["embedding"])
-        self.reranker = Reranker() if settings.rerank else None
+        self.embedder = embedder or Embedder(self.info["embedding"])
+        self.reranker = reranker or (Reranker() if settings.rerank else None)
         self.lock = threading.Lock()  # one model call at a time on the device
 
     def search(
