@@ -1,0 +1,78 @@
+"""Command line."""
+
+import time
+from dataclasses import asdict
+from typing import Annotated
+
+import typer
+
+from nautilus.config import settings
+
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+
+
+@app.command()
+def download() -> None:
+    """Fetch the papers of the collection from arXiv."""
+    from nautilus import corpus
+
+    for paper, state in corpus.download(corpus.load_manifest()):
+        typer.echo(f"{paper.id:14} {state}")
+
+
+@app.command()
+def index() -> None:
+    """Cut, embed and store the papers."""
+    from nautilus import store
+    from nautilus.corpus import load_manifest
+    from nautilus.pipeline import cached_vectors, cut_corpus, embedder, load_documents, passage_text
+
+    start = time.perf_counter()
+    papers = {p.id: p for p in load_manifest()}
+    documents = load_documents()
+    for document in documents.values():
+        if document.empty_pages:
+            typer.echo(f"{document.id}: no text on pages {document.empty_pages}")
+    name = settings.embedding
+    chunks = cut_corpus(settings.chunk_method, settings.chunk_size, settings.chunk_overlap, name)
+    typer.echo(f"{len(chunks)} passages, computing vectors with {name}")
+    texts = [passage_text(papers[c.doc], c) for c in chunks]
+    vectors = cached_vectors(name, texts, embedder(name).passages)
+    info = {
+        "embedding": name,
+        "method": settings.chunk_method,
+        "size": settings.chunk_size,
+        "overlap": settings.chunk_overlap,
+    }
+    with store.connect() as connection:
+        pages = [(papers[i], len(d.page_starts)) for i, d in documents.items()]
+        store.write_index(connection, pages, chunks, vectors, info)
+    typer.echo(f"Stored in {time.perf_counter() - start:.0f} s")
+
+
+@app.command()
+def ask(
+    question: str,
+    language: Annotated[str, typer.Option(help="en or tr; detected when empty")] = "",
+) -> None:
+    """Answer one question in the terminal."""
+    from nautilus.service import Assistant, Library, open_pool
+
+    with open_pool() as pool:
+        answer = Assistant(Library(pool)).ask(question, language=language)
+    typer.echo(answer.text)
+    for i, passage in enumerate(answer.passages, 1):
+        typer.echo(f"  [{i}] {passage.title}, page {passage.page}")
+    typer.echo(f"  {answer.seconds} {asdict(answer.usage)}")
+
+
+@app.command()
+def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
+    """Start the API and the web page."""
+    import uvicorn
+
+    uvicorn.run("nautilus.api:create_app", factory=True, host=host, port=port)
+
+
+if __name__ == "__main__":
+    app()
