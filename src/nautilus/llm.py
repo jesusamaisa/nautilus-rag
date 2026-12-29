@@ -37,7 +37,7 @@ class Ollama:
             "think": False,
             "keep_alive": "10m",
             # Temperature 0 and a fixed seed: the same question should give the same answer.
-            "options": {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": limit},
+            "options": {"temperature": 0, "seed": 0, "num_ctx": 4096, "num_predict": limit},
             **extra,
         }
 
