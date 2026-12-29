@@ -7,20 +7,23 @@ comparison of the pipeline stages.
 import hashlib
 import json
 import time
+from collections import Counter
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 from nautilus import evaluation
+from nautilus.answer import TRANSLATE, first_line
 from nautilus.bm25 import BM25
 from nautilus.chunking import METHODS, Chunk
 from nautilus.config import REPORTS, settings
 from nautilus.corpus import load_manifest
 from nautilus.evaluation import METRICS, Question, Target
 from nautilus.fusion import reciprocal_rank_fusion, top
+from nautilus.llm import Ollama
 from nautilus.models import RERANKER, Reranker
 from nautilus.pipeline import (
     cached_vectors,
@@ -208,29 +211,104 @@ def chunking_report(model: str = "bge-m3") -> list[dict[str, Any]]:
     return rows
 
 
+def translated(questions: Sequence[Question]) -> list[Question]:
+    """Copies whose Turkish text is replaced by the English translation of the local model."""
+    path = settings.cache_dir / "translations.json"
+    known = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    model = Ollama()
+    for q in questions:
+        key = f"{model.model}|{q.tr}"
+        if key not in known:
+            messages = [
+                {"role": "system", "content": TRANSLATE},
+                {"role": "user", "content": q.tr},
+            ]
+            known[key] = first_line(model.chat(messages, limit=120)[0])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(known, ensure_ascii=False, indent=1), encoding="utf-8")
+    return [replace(q, tr=known[f"{model.model}|{q.tr}"]) for q in questions]
+
+
+def limit_per_paper(index: Index, run: Rankings, limit: int) -> Rankings:
+    """Move passages behind the others once their paper already has ``limit`` places."""
+    out = {}
+    for key, rows in run.items():
+        seen: Counter[str] = Counter()
+        first, later = [], []
+        for r in rows:
+            seen[index.chunks[r].doc] += 1
+            (first if seen[index.chunks[r].doc] <= limit else later).append(r)
+        out[key] = first + later
+    return out
+
+
+def conditions(questions: Sequence[Question]) -> dict[str, tuple[list[Question], str]]:
+    """English, Turkish, and Turkish translated to English before the search."""
+    return {
+        "en": (list(questions), "en"),
+        "tr": (list(questions), "tr"),
+        "tr_translated": (translated(questions), "tr"),
+    }
+
+
+def options_report(setup: tuple[str, int, int], model: str) -> dict[str, Any]:
+    """Smaller choices, on the development questions: title prefix, rerank depth, paper limit."""
+    questions, targets = select("dev")
+    reranker = CachedReranker()
+    index, bare = build(*setup, model), build(*setup, model, titles=False)
+    report: dict[str, Any] = {"split": "dev", "questions": len(questions)}
+    for name, (asked, language) in conditions(questions).items():
+        rows: dict[str, dict[str, float]] = {}
+
+        def add(label: str, source: Index, run: Rankings, rows: dict = rows) -> None:
+            rows[label] = means(per_question(source, targets, run))
+
+        for label, source in (("with title", index), ("without title", bare)):
+            add(f"dense, {label}", source, dense(source, asked, language))
+            add(f"bm25, {label}", source, keyword(source, asked, language))
+        words, meaning = keyword(index, asked, language), dense(index, asked, language)
+        for weight in (0.25, 0.5, 1.0, 2.0):
+            merged = fuse(meaning, words, weights=[1.0, weight])
+            add(f"hybrid, keyword weight {weight}", index, merged)
+        both = fuse(meaning, words)
+        for depth in (10, 20, 30, 50):
+            ordered = rerank(index, asked, language, both, reranker, depth)
+            add(f"hybrid, rerank {depth}", index, ordered)
+            if depth == RERANKED:
+                for limit in (1, 2, 3):
+                    capped = limit_per_paper(index, ordered, limit)
+                    add(f"rerank {depth}, at most {limit} per paper", index, capped)
+        report[name] = rows
+    save("options", report)
+    return report
+
+
 def search_report(setup: tuple[str, int, int], models: Sequence[str], best: str) -> dict[str, Any]:
     """Compare every search method in both languages, on both splits."""
     reranker = CachedReranker()
     report: dict[str, Any] = {"setup": setup, "embedding": best}
+    main = build(*setup, best)
     for split in ("dev", "test"):
         questions, targets = select(split)
+        kinds = {q.id: q.type for q in questions}
         block: dict[str, Any] = {"questions": len(questions)}
-        for language in LANGUAGES:
-            runs: dict[str, dict[str, dict[str, float]]] = {}
+        for name, (asked, language) in conditions(questions).items():
+            runs = {}
             for model in models:
                 index = build(*setup, model)
-                found = dense(index, questions, language)
-                runs[f"dense {model}"] = per_question(index, targets, found)
-                if model == best:
-                    main, meaning = index, found
-            words = keyword(main, questions, language)
-            both = fuse(words, meaning)
+                runs[f"dense {model}"] = per_question(index, targets, dense(index, asked, language))
+            words, meaning = keyword(main, asked, language), dense(main, asked, language)
+            both = fuse(meaning, words)
             runs["bm25"] = per_question(main, targets, words)
             runs["hybrid"] = per_question(main, targets, both)
-            for name, run in (("dense", meaning), ("hybrid", both)):
-                ordered = rerank(main, questions, language, run, reranker)
-                runs[f"{name} + rerank"] = per_question(main, targets, ordered)
-            block[language] = summarise(runs, f"dense {best}")
+            for label, run in (("dense", meaning), ("hybrid", both)):
+                ordered = rerank(main, asked, language, run, reranker)
+                runs[f"{label} + rerank"] = per_question(main, targets, ordered)
+            block[name] = summarise(runs, f"dense {best}")
+            block[name]["hybrid + rerank"]["by_type"] = {
+                kind: means({k: r for k, r in runs["hybrid + rerank"].items() if kinds[k] == kind})
+                for kind in dict.fromkeys(kinds.values())
+            }
         report[split] = block
     save("search", report)
     return report
