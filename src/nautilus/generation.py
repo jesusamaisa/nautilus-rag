@@ -19,6 +19,7 @@ from nautilus.service import Assistant
 
 ANSWERS = REPORTS / "answers.jsonl"
 GRADES = evaluation.QUESTIONS.parent / "grades.jsonl"
+VERDICTS = ("correct", "partial", "wrong", "refused")
 SUPPORTED = 0.5  # entailment probability from which a sentence counts as supported
 
 
@@ -77,7 +78,16 @@ def export_sample(path: Path, count: int = 30) -> None:
     with path.open("w", encoding="utf-8-sig", newline="") as file:
         table = csv.writer(file, delimiter=";")
         table.writerow(
-            ["id", "question", "expected", "answer", "cited passages", "verdict", "note"]
+            [
+                "id",
+                "language",
+                "question",
+                "expected",
+                "answer",
+                "cited passages",
+                "verdict",
+                "note",
+            ]
         )
         for i in sorted(picks):
             row = rows[i]
@@ -86,8 +96,46 @@ def export_sample(path: Path, count: int = 30) -> None:
             answer = " ".join(f"{s['text']} {list(s['sources'])}" for s in row["sentences"])
             expected = questions[row["id"]].answer or "(not in the papers)"
             table.writerow(
-                [row["id"], row["question"], expected, answer or "(refused)", sources, "", ""]
+                [
+                    row["id"],
+                    row["language"],
+                    row["question"],
+                    expected,
+                    answer or "(refused)",
+                    sources,
+                    "",
+                    "",
+                ]
             )
+
+
+def agreement(path: Path, grades: Path = GRADES) -> dict[str, Any]:
+    """Compare the verdicts a person filled into the exported table with the stored grades.
+
+    Kappa is the agreement beyond what two graders with these habits would reach by chance:
+    0 is chance, 1 is perfect.
+    """
+    stored = {(g["id"], g["language"]): g["grade"] for g in read(grades)}
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        rows = [r for r in csv.DictReader(file, delimiter=";") if r["verdict"].strip()]
+    pairs = [(r["verdict"].strip().lower(), stored[r["id"], r["language"]]) for r in rows]
+    if unknown := {person for person, _ in pairs} - set(VERDICTS):
+        raise ValueError(f"verdict must be one of {', '.join(VERDICTS)}, not {sorted(unknown)}")
+    if not pairs:
+        raise ValueError(f"no verdicts in {path}")
+    observed = sum(a == b for a, b in pairs) / len(pairs)
+    person, grader = (Counter(side) for side in zip(*pairs, strict=True))
+    chance = sum(person[v] * grader[v] for v in VERDICTS) / len(pairs) ** 2
+    return {
+        "n": len(pairs),
+        "agreement": round(observed, 4),
+        "kappa": round((observed - chance) / (1 - chance), 4) if chance < 1 else None,
+        "different": [
+            f"{r['id']} {r['language']}: person {a}, grader {b}"
+            for r, (a, b) in zip(rows, pairs, strict=True)
+            if a != b
+        ],
+    }
 
 
 def share(values: Sequence[bool | float]) -> dict[str, Any]:
