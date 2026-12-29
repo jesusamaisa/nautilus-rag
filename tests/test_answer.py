@@ -19,7 +19,11 @@ def test_refusal():
     assert answer.is_refusal("NOT_FOUND")
     assert answer.is_refusal(" not found.")
     assert answer.is_refusal("")
+    assert answer.is_refusal("The passages do not contain the depth rating [1].")
+    assert answer.is_refusal("Verilen parçalar batarya süresi hakkında bilgi içermiyor.")
     assert not answer.is_refusal("CLAHE limits the contrast [1].")
+    # A caveat after an answer does not make it a refusal.
+    assert not answer.is_refusal("It is 4 knots [1]. The passages do not mention the depth.")
 
 
 def test_language():
