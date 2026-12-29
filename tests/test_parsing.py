@@ -1,4 +1,5 @@
 from nautilus.parsing import (
+    drop_references,
     drop_running_lines,
     is_heading,
     join_lines,
@@ -47,3 +48,12 @@ def test_headings():
 def test_sections_point_at_their_heading():
     text, sections = join_lines(["1 Introduction", "First.", "2 Method", "Second."])
     assert [text[s.start :].split("\n")[0] for s in sections] == ["1 Introduction", "2 Method"]
+
+
+def test_reference_list_is_dropped_and_the_appendix_kept():
+    pages = [
+        ["Contents", "References 9", "References", "Appendix"],
+        ["Body.", "References", "[1] A. Author. Title. 2020."],
+        ["[2] B. Author. Title. 2021.", "Appendix A", "Details."],
+    ]
+    assert drop_references(pages) == [pages[0], ["Body."], ["Appendix A", "Details."]]
