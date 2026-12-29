@@ -78,7 +78,7 @@ def evaluate(
 
     setup = (settings.chunk_method, settings.chunk_size, settings.chunk_overlap)
     if step == "chunking":
-        experiments.chunking_report(settings.embedding)
+        experiments.chunking_report()
     elif step == "options":
         experiments.options_report(setup, settings.embedding)
     elif step == "search":

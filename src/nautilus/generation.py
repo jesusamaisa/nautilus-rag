@@ -41,13 +41,13 @@ def collect(assistant: Assistant, questions: Sequence[Question]) -> Iterator[dic
             }
 
 
-def run(assistant: Assistant, path: Path = ANSWERS) -> None:
+def run(assistant: Assistant, path: Path = ANSWERS, split: str = "") -> None:
     """Write all answers; an interrupted run continues where it stopped."""
     done = set()
     if path.exists():
         done = {(r["id"], r["language"]) for r in read(path)}
     path.parent.mkdir(exist_ok=True)
-    questions = evaluation.load_questions()
+    questions = [q for q in evaluation.load_questions() if split in ("", q.split)]
     todo = [q for q in questions if any((q.id, lang) not in done for lang in ("en", "tr"))]
     with path.open("a", encoding="utf-8", newline="\n") as file:
         for row in collect(assistant, todo):
@@ -159,6 +159,9 @@ def report() -> dict[str, Any]:
             "SELECT id, paper_id, char_start, char_end, text FROM chunks ORDER BY id"
         ).fetchall()
     rows = read(ANSWERS)
+    for row in rows:  # the service refuses these without asking the language model
+        if row["relevance"] < settings.min_relevance:
+            row.update(answered=False, sentences=[])
     out: dict[str, Any] = {"model": settings.llm, "min_relevance": settings.min_relevance}
     for split in ("dev", "test"):
         out[split] = {
