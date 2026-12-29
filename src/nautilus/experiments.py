@@ -6,7 +6,6 @@ comparison of the pipeline stages.
 
 import hashlib
 import json
-import time
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
@@ -14,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import torch
 
 from nautilus import evaluation
 from nautilus.answer import TRANSLATE, first_line
@@ -33,6 +33,7 @@ from nautilus.pipeline import (
     passage_text,
     tokenizer,
 )
+from nautilus.service import Library
 
 DEPTH = 50  # passages every search returns
 RERANKED = 30  # of these, how many the cross-encoder reads
@@ -331,11 +332,21 @@ def summarise(runs: dict[str, dict[str, dict[str, float]]], baseline: str) -> di
     return out
 
 
-def timed(function: Any, *arguments: Any, repeat: int = 1) -> float:
-    """Median duration in milliseconds."""
-    durations = []
-    for _ in range(repeat):
-        start = time.perf_counter()
-        function(*arguments)
-        durations.append(time.perf_counter() - start)
-    return round(float(np.median(durations)) * 1000, 1)
+def latency_report(library: Library, count: int = 40) -> dict[str, Any]:
+    """Milliseconds per search step on this machine, one question at a time."""
+    questions = [q.en for q in evaluation.load_questions()][: count + 3]
+    rows = [library.search(q)[1] for q in questions][3:]  # the first calls warm the models up
+    device = library.embedder.device
+    report: dict[str, Any] = {
+        "device": torch.cuda.get_device_name() if device.type == "cuda" else "CPU",
+        "passages": len(library.rows),
+        "questions": count,
+    }
+    for step in rows[0]:
+        values = np.array([r[step] for r in rows]) * 1000
+        report[step] = {
+            "median_ms": round(float(np.median(values)), 1),
+            "p95_ms": round(float(np.percentile(values, 95)), 1),
+        }
+    save(f"latency_{device.type}", report)
+    return report
