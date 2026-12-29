@@ -361,15 +361,17 @@ def summarise(runs: dict[str, dict[str, dict[str, float]]], baseline: str) -> di
     return out
 
 
-def latency_report(library: Library, count: int = 40) -> dict[str, Any]:
+def latency_report(library: Library) -> dict[str, Any]:
     """Milliseconds per search step on this machine, one question at a time."""
-    questions = [q.en for q in evaluation.load_questions()][: count + 3]
-    rows = [library.search(q)[1] for q in questions][3:]  # the first calls warm the models up
     device = library.embedder.device
+    count = 40 if device.type == "cuda" else 10
+    questions = [q.en for q in evaluation.load_questions()][: count + 2]
+    rows = [library.search(q)[1] for q in questions][2:]  # the first calls warm the models up
     report: dict[str, Any] = {
         "device": torch.cuda.get_device_name() if device.type == "cuda" else "CPU",
         "passages": len(library.rows),
         "questions": count,
+        "reranked": settings.reranked,
     }
     for step in rows[0]:
         values = np.array([r[step] for r in rows]) * 1000
