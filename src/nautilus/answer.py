@@ -16,8 +16,8 @@ SYSTEM = """You answer questions about maritime and underwater research papers.
 Rules:
 1. Use only the numbered passages. Never add facts from memory.
 2. Answer the question directly in one to three short sentences, then stop. Leave out background, \
-summaries and remarks about the passages, and never use the word "passage". If the question is about several papers or methods, say \
-what each of them reports.
+summaries and remarks about the passages, and never use the word "passage". If the question is \
+about several papers or methods, say what each of them reports.
 3. End every sentence with the number of the passage that supports it, like this: ... [2]. Use \
 several numbers when needed: [1][3].
 4. If the passages do not contain the answer, reply with exactly {marker} and explain nothing.
