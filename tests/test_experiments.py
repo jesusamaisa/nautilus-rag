@@ -1,6 +1,9 @@
+import json
+
 import numpy as np
 import pytest
 
+from nautilus import generation
 from nautilus.chunking import Chunk
 from nautilus.experiments import Index, fuse, limit_per_paper, summarise
 from nautilus.generation import share
@@ -30,3 +33,23 @@ def test_summary_pairs_questions_with_the_baseline():
 def test_share_reports_its_cases():
     assert share([])["n"] == 0
     assert share([True, False])["value"] == pytest.approx(0.5)
+
+
+def test_agreement_corrects_for_chance(tmp_path):
+    grades = tmp_path / "grades.jsonl"
+    given = ["correct", "correct", "wrong", "wrong"]
+    grades.write_text(
+        "".join(
+            json.dumps({"id": f"d{i}", "language": "en", "grade": g}) + "\n"
+            for i, g in enumerate(given)
+        ),
+        encoding="utf-8",
+    )
+    table = tmp_path / "check.csv"
+    verdicts = ["correct", "Correct ", "wrong", "correct"]
+    lines = [f"d{i};en;{v}" for i, v in enumerate(verdicts)]
+    table.write_text("\n".join(["id;language;verdict", *lines, "d9;en;"]), encoding="utf-8-sig")
+    result = generation.agreement(table, grades)
+    # Three of four agree; chance is (3 * 2 + 1 * 2) / 16 = 0.5.
+    assert (result["n"], result["agreement"], result["kappa"]) == (4, 0.75, 0.5)
+    assert result["different"] == ["d3 en: person correct, grader wrong"]
