@@ -20,6 +20,17 @@ class Settings(BaseSettings):
     ollama_url: str = "http://127.0.0.1:11434"
     llm: str = "qwen3.5:4b"
     device: str = "auto"
+    # Search settings. The values come from the experiments in reports/.
+    embedding: str = "bge-m3"
+    chunk_method: str = "recursive"
+    chunk_size: int = 512
+    chunk_overlap: int = 64
+    depth: int = 50  # passages taken from each search
+    keyword_weight: float = 1.0
+    rerank: bool = True
+    reranked: int = 30  # passages the cross-encoder reads
+    passages: int = 5  # passages the language model gets
+    min_relevance: float = 0.0  # below this the question counts as not covered
 
     @property
     def pdf_dir(self) -> Path:
