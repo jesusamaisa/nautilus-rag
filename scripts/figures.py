@@ -26,7 +26,7 @@ def search_figure() -> None:
     test = report["test"]
     plt.rcParams.update({"font.family": "Segoe UI, DejaVu Sans".split(", "), "font.size": 10})
     figure, axis = plt.subplots(figsize=(8.4, 4.3), dpi=160)
-    for shift, (key, (label, colour, marker)) in zip((-0.17, 0, 0.17), SERIES.items(), strict=True):
+    for shift, (key, (label, colour, marker)) in zip((-0.27, 0, 0.27), SERIES.items(), strict=True):
         for x, step in enumerate(STEPS):
             name = f"dense {report['embedding']}" if step == "dense" else step
             row = test[key][name]
@@ -54,30 +54,25 @@ def search_figure() -> None:
                 color=INK,
             )
     axis.set_xticks(range(len(STEPS)), STEPS.values(), color=INK)
-    axis.set(ylim=(0, 1), xlim=(-0.45, len(STEPS) - 0.45))
+    axis.set(ylim=(0, 1), xlim=(-0.42, len(STEPS) - 0.5))
     axis.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     axis.tick_params(length=0, colors=MUTED)
     axis.grid(axis="y", color=GRID, lw=0.8, zorder=0)
     axis.spines[:].set_visible(False)
-    figure.suptitle(
+    figure.text(
+        0.015,
+        0.94,
         "Share of needed facts among the first five passages",
-        x=0.02,
-        ha="left",
         fontsize=12.5,
         color=INK,
-        fontweight="semibold",
+        fontweight="bold",
     )
-    axis.set_title(
-        f"{test['questions']} test questions; lines are 95% intervals over questions",
-        loc="left",
-        fontsize=9.5,
-        color=MUTED,
-        x=-0.055,
-    )
+    note = f"{test['questions']} test questions; lines are 95% intervals over questions"
+    figure.text(0.015, 0.885, note, fontsize=9.5, color=MUTED)
     figure.legend(
         loc="lower left", bbox_to_anchor=(0.01, 0.0), ncol=3, frameon=False, labelcolor=INK
     )
-    figure.tight_layout(rect=(0, 0.06, 1, 1))
+    figure.tight_layout(rect=(0, 0.06, 1, 0.89))
     (REPORTS / "figures").mkdir(exist_ok=True)
     figure.savefig(REPORTS / "figures" / "search.png")
 
