@@ -157,6 +157,32 @@ curl http://127.0.0.1:8000/api/v1/ask -H "Content-Type: application/json" \
 Questions, answers, sources and times are stored in the database. In the metrics, a falling relevance of the best
 passage shows that people ask about things that the collection does not cover.
 
+## The collection
+
+52 arXiv papers, all under CC BY or CC BY-SA: underwater vision (10), underwater navigation (6), vehicle control (6),
+autonomous vessels (5), coral reefs (5), ship energy (5), marine mammals (4), vessel traffic (4), marine debris (3),
+sonar (3) and underwater acoustics (1).
+
+The PDFs are not in this repository; [`corpus/documents.json`](corpus/documents.json) holds title, authors, licence and
+checksum, and `nautilus download` fetches them.
+
+## The question set
+
+[`evaluation/questions.jsonl`](evaluation/questions.jsonl) has 130 questions, each in English and Turkish.
+
+| Type | Questions | Example |
+|---|---:|---|
+| Direct | 76 | How does DeepLeng change direction with a single thruster? |
+| Several papers | 20 | What weaknesses of the collision regulations at sea do the papers point out? |
+| Comparison | 18 | Do the papers agree on whether image enhancement helps underwater object detection? |
+| Unanswerable | 16 | How many hours does the battery of DeepLeng last? |
+
+The evidence is stored as **quotes, not passage numbers**. A quote has a fixed position in the paper, so any way of
+cutting the text can be scored with the same questions. A passage counts as a hit when it contains at least half of
+the quote. A test checks that every quote exists.
+
+One third of the questions (dev) was used for all decisions, two thirds (test) only for the results above.
+
 ## Licence
 
 Code: MIT. The papers keep their own licences, listed in `corpus/documents.json`; the quotes in the question set
