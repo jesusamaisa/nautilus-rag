@@ -93,6 +93,51 @@ flowchart LR
 | Storage | PostgreSQL with pgvector, exact scan | 2,797 passages are scanned in milliseconds; an approximate index would only add errors |
 | Language model | Qwen3.5 4B, 4-bit | Fits on a 6 GB laptop card together with the search models |
 
+## Running it
+
+You need [uv](https://docs.astral.sh/uv/), Docker and [Ollama](https://ollama.com). A graphics card helps but is not required.
+
+```bash
+ollama pull qwen3.5:4b
+docker compose up -d db
+uv sync
+uv run nautilus download   # the papers, from arXiv, about three minutes
+uv run nautilus index      # downloads the embedding model (1.1 GB) on the first run
+uv run nautilus serve      # http://127.0.0.1:8000, downloads the reranker (2.3 GB) on the first run
+```
+
+Or ask in the terminal:
+
+```bash
+uv run nautilus ask "Why does ship noise travel further in shallow water?"
+```
+
+Without Python on the machine, only Docker and Ollama (the container searches on the processor, which is slow):
+
+```bash
+docker compose build
+docker compose run --rm api nautilus download
+docker compose run --rm api nautilus index
+docker compose up -d       # http://127.0.0.1:8000
+```
+
+On Linux, Ollama must also listen on the Docker network: start it with `OLLAMA_HOST=0.0.0.0`.
+
+**Speed.** With an RTX 4050 laptop card, a search takes about 0.35 seconds. On the laptop's processor alone it takes
+about 26, nearly all of it in the cross-encoder. `NAUTILUS_RERANKED=10` cuts that to 9 seconds and costs 0.06 Recall@5
+on the dev questions (0.75 instead of 0.81), so the container uses this setting.
+
+Settings are environment variables or lines in a `.env` file ([example](.env.example)):
+
+| Variable | Default | |
+|---|---|---|
+| `NAUTILUS_DATABASE_URL` | local container | PostgreSQL with pgvector |
+| `NAUTILUS_OLLAMA_URL`, `NAUTILUS_LLM` | `http://127.0.0.1:11434`, `qwen3.5:4b` | The local language model |
+| `NAUTILUS_DEVICE` | `auto` | `cpu` or `cuda` for the search models |
+| `NAUTILUS_RERANKED` | `30` | Passages the cross-encoder reads |
+| `NAUTILUS_PASSAGES` | `8` | Passages the language model gets |
+| `NAUTILUS_TRANSLATE` | `true` | Search with an English version of the question |
+
 ## Licence
 
 Code: MIT. The papers keep their own licences, listed in `corpus/documents.json`; the quotes in the question set
