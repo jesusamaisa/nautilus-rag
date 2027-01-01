@@ -11,6 +11,11 @@ key, no cost per question.
 
 ![A question with its cited answer and the passages it came from](docs/screenshot.jpg)
 
+**Contents:** [What it does](#what-it-does) · [Results](#results) · [How it works](#how-it-works) ·
+[Running it](#running-it) · [API](#api) · [The collection](#the-collection) · [The question set](#the-question-set) ·
+[Experiments](#experiments) · [Checking the answers](#checking-the-answers) · [Project layout](#project-layout) ·
+[Design decisions](#design-decisions) · [Limits](#limits) · [Tests](#tests)
+
 ## What it does
 
 A general chat model answers a question about ship noise or underwater robots from memory, and nobody can tell where a
@@ -273,6 +278,32 @@ tests/
   several papers would profit from a second one, see [Limits](#limits).
 - **Passages are quoted material.** The prompt tells the model to ignore instructions inside them, and the page shows
   text from papers as text, never as HTML.
+
+## Limits
+
+- **Questions that need several papers are the weak point.** English Recall@5 is 0.50 there against 0.88 for direct
+  questions. One search with one question rarely finds both halves of the evidence.
+- **Turkish answers are worse than English ones**, although the search finds almost as much. The small language model
+  mistranslates technical terms and sometimes turns a sentence around.
+- **Questions and grades have not been reviewed by a marine expert.** A script checks that every quote exists. The
+  questions tend to be about facts that are stated clearly in one place.
+- **One question was replaced after the test run**, because the papers did answer a question that was meant to have no
+  answer. Nothing else in the system or the questions was changed after looking at test answers.
+- Refusals are recognised by a marker or by typical wording. In Turkish, 3 of 11 refusals were phrased differently and
+  are shown as a normal answer.
+- Figures and scanned pages are not read. Tables become plain lines of text.
+- The papers are preprints; the system repeats what they say, right or wrong.
+
+## Tests
+
+```bash
+uv run pytest            # needs the database; small stand-ins replace the neural models
+uv run pytest -m "not db"
+```
+
+[GitHub Actions](.github/workflows/ci.yml) runs them with a real PostgreSQL on every push. They cover the cleaning of
+pages, positions of passages, the scores against hand-made examples, citations and refusals, streaming, follow-up
+questions and a failing language model.
 
 ## Licence
 
