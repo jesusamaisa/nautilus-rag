@@ -234,7 +234,7 @@ def report() -> dict[str, Any]:
                     )
                     for possible in (True, False)
                 }
-                out[split][language]["read_by_grader"] = {
+                out[split][language]["grades"] = {
                     "answerable": dict(counts[True]),
                     "correct": share(
                         [

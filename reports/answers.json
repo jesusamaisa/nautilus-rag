@@ -47,7 +47,7 @@
       "seconds_p95": 4.22,
       "prompt_tokens_mean": 2072,
       "answer_tokens_mean": 47,
-      "read_by_grader": {
+      "grades": {
         "answerable": {
           "correct": 28,
           "wrong": 3,
@@ -112,7 +112,7 @@
       "seconds_p95": 6.33,
       "prompt_tokens_mean": 2084,
       "answer_tokens_mean": 72,
-      "read_by_grader": {
+      "grades": {
         "answerable": {
           "partial": 9,
           "correct": 24,
@@ -178,7 +178,7 @@
       "seconds_p95": 4.99,
       "prompt_tokens_mean": 2050,
       "answer_tokens_mean": 59,
-      "read_by_grader": {
+      "grades": {
         "answerable": {
           "correct": 69,
           "partial": 6,
@@ -242,7 +242,7 @@
       "seconds_p95": 6.65,
       "prompt_tokens_mean": 2066,
       "answer_tokens_mean": 78,
-      "read_by_grader": {
+      "grades": {
         "answerable": {
           "correct": 56,
           "partial": 13,
