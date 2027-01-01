@@ -138,6 +138,25 @@ Settings are environment variables or lines in a `.env` file ([example](.env.exa
 | `NAUTILUS_PASSAGES` | `8` | Passages the language model gets |
 | `NAUTILUS_TRANSLATE` | `true` | Search with an English version of the question |
 
+## API
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /api/v1/ask` | Cited answer as JSON, optionally with earlier turns or limited to some papers |
+| `POST /api/v1/ask/stream` | The same as server-sent events while it is written |
+| `POST /api/v1/search` | Passages only |
+| `POST /api/v1/reports` | Turns the animal counts of AquaVision into an observation with cited background |
+| `POST /api/v1/questions/{id}/feedback` | Helpful or not |
+| `GET /metrics` | Prometheus: questions, refusals, sentences without a source, duration per step |
+
+```bash
+curl http://127.0.0.1:8000/api/v1/ask -H "Content-Type: application/json" \
+  -d '{"question": "How does DeepLeng change direction with a single thruster?"}'
+```
+
+Questions, answers, sources and times are stored in the database. In the metrics, a falling relevance of the best
+passage shows that people ask about things that the collection does not cover.
+
 ## Licence
 
 Code: MIT. The papers keep their own licences, listed in `corpus/documents.json`; the quotes in the question set
