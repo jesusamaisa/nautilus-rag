@@ -183,6 +183,38 @@ the quote. A test checks that every quote exists.
 
 One third of the questions (dev) was used for all decisions, two thirds (test) only for the results above.
 
+## Experiments
+
+All choices were made on the 38 answerable dev questions. With so few questions, differences below about
+0.1 are noise, so ties went to the simpler or smaller option.
+
+**Passage size.** Recall@5 says that the longest passages are best, but only because five long passages hold more
+text. The language model reads a fixed amount, so the fair question is how many of the needed facts fit into
+2,048 tokens. By that measure short passages win clearly.
+
+| Passages (recursive cut, dense search only) | Recall@5 | Facts within 2,048 tokens |
+|---|---:|---:|
+| 1024 tokens | **0.72** | 0.46 |
+| 768 | 0.67 | 0.45 |
+| 512 | 0.54 | 0.49 |
+| 256 | 0.56 | 0.65 |
+| 128 | 0.59 | **0.70** |
+
+Behind the complete search, 256 tokens came out ahead of 128 (0.85 against 0.78). Cutting at headings or at changes of
+meaning gave no clear gain over the simple recursive cut.
+
+**Embedding model.** Alone, BGE-M3 handles Turkish questions best. Behind the complete search, the half as large
+multilingual-e5-base finds as much (Recall@5 0.81 against 0.82 in English, 0.76 for both with translated Turkish
+questions), so it is used.
+
+**Turkish questions.** Word search cannot match Turkish words with English papers, and both the embedding model and
+the cross-encoder lose accuracy across languages. Translating the question first costs about half a second and brings
+Turkish close to English.
+
+**What did not help.** Allowing at most one or two passages per paper, meant for questions about several papers, lowered
+recall (0.81 to 0.76 and 0.68). Reading 50 instead of 30 candidates with the cross-encoder gained 0.02 and costs two
+thirds more time.
+
 ## Licence
 
 Code: MIT. The papers keep their own licences, listed in `corpus/documents.json`; the quotes in the question set
