@@ -57,6 +57,42 @@ Three things I did not expect:
 
 ![Recall at five for each search step](reports/figures/search.png)
 
+## How it works
+
+```mermaid
+flowchart LR
+    P[52 PDFs] --> T[Text with page numbers<br/>no headers, no reference lists]
+    T --> C[Passages]
+    C --> DB[(PostgreSQL<br/>pgvector)]
+    Q[Question] -->|Turkish| TR[Translate] --> S
+    Q -->|English| S
+    S[BM25 + dense search] --> F[Rank fusion] --> R[Cross-encoder<br/>reads 30, keeps 8]
+    DB --> S
+    R --> L[Qwen3.5 4B<br/>via Ollama] --> A[Answer, one source<br/>per sentence]
+    R -->|nothing relevant| N["Not in these papers"]
+```
+
+1. **Reading the papers** ([`parsing.py`](src/nautilus/parsing.py)). Every character keeps its page. Page headers, line
+   breaks inside words and reference lists are removed: a list of titles looks relevant to any question and answers none.
+2. **Cutting** ([`chunking.py`](src/nautilus/chunking.py)). Passages of 256 tokens that end at a sentence, with a small
+   overlap. Title and section are put in front before searching, because "the vehicle" alone means nothing.
+3. **Searching** ([`bm25.py`](src/nautilus/bm25.py), [`store.py`](src/nautilus/store.py)). Word search finds names,
+   vector search finds meaning. [Rank fusion](src/nautilus/fusion.py) joins both by position, since their scores cannot
+   be compared.
+4. **Reranking.** A cross-encoder reads question and passage together. It is slow and precise, so it only sees the best 30.
+5. **Answering** ([`answer.py`](src/nautilus/answer.py)). The model gets eight numbered passages and six rules. The
+   reply is cut into sentences, and sources that do not exist are dropped.
+6. **Refusing.** If even the best passage is irrelevant, the language model is not asked at all.
+
+| Part | Choice | Why |
+|---|---|---|
+| Text | [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | Permissive licence; no scanned pages in the collection, so no OCR. Pages without text are reported |
+| Passages | 256 tokens, 32 overlap | Best use of the model's limited reading space, see [Experiments](#experiments) |
+| Search | BM25 + multilingual-e5-base, joined by reciprocal rank fusion | Names such as COMCORE need words, paraphrases need meaning |
+| Reranking | bge-reranker-v2-m3 | The largest single gain |
+| Storage | PostgreSQL with pgvector, exact scan | 2,797 passages are scanned in milliseconds; an approximate index would only add errors |
+| Language model | Qwen3.5 4B, 4-bit | Fits on a 6 GB laptop card together with the search models |
+
 ## Licence
 
 Code: MIT. The papers keep their own licences, listed in `corpus/documents.json`; the quotes in the question set
