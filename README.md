@@ -215,6 +215,30 @@ Turkish close to English.
 recall (0.81 to 0.76 and 0.68). Reading 50 instead of 30 candidates with the cross-encoder gained 0.02 and costs two
 thirds more time.
 
+## Checking the answers
+
+Three checks, from cheap to expensive:
+
+1. **Counting.** Does every sentence name a source, and is the passage with the known quote among the cited ones?
+2. **A language inference model** (mDeBERTa) compares each sentence with its cited passages and says whether they
+   support it. It accepts only 62% of the English sentences.
+3. **Grading.** All 260 answers were compared one by one with the reference answer and the quotes, automatically:
+   correct, partly correct, wrong or refused.
+
+The second check is too strict. A closer look at 16 randomly drawn sentences that it rejected, again automatic, found
+11 of them backed by the cited passage and 5 not ([the 16 cases](evaluation/support_sample.jsonl)). One of the five came
+from an answer that had been graded correct, so the grades were corrected as well. If this ratio holds for all rejected
+sentences, and the accepted ones are right, about 11% of all sentences are not backed by their source. With only 16
+cases the true value may lie between 5% and 19%. The typical fault is a wrong source number or two facts mixed
+together, not free invention.
+
+**A check by a person is prepared, but not done yet.** `uv run nautilus evaluate sample` draws 30 answers into a table
+with an empty verdict column. Once it is filled in, `uv run nautilus evaluate agreement` compares these verdicts with
+the stored grades (Cohen's kappa).
+
+Reports with all numbers are in [`reports/`](reports). Repeat them with
+`uv run nautilus evaluate chunking|options|search|latency|answers`.
+
 ## Licence
 
 Code: MIT. The papers keep their own licences, listed in `corpus/documents.json`; the quotes in the question set
