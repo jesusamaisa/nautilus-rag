@@ -239,6 +239,41 @@ the stored grades (Cohen's kappa).
 Reports with all numbers are in [`reports/`](reports). Repeat them with
 `uv run nautilus evaluate chunking|options|search|latency|answers`.
 
+## Project layout
+
+```text
+corpus/documents.json       the papers: title, authors, licence, checksum
+evaluation/                 questions with quotes, grades, sampled sentences
+reports/                    all measurements as JSON, and the figure
+scripts/figures.py          draws the figure
+src/nautilus/
+  corpus.py parsing.py      download, clean text with pages and sections
+  chunking.py models.py     passages, embedding models, cross-encoder
+  bm25.py fusion.py         word search, rank fusion
+  pipeline.py store.py      build the index, PostgreSQL with pgvector
+  answer.py llm.py          prompt, sentences with sources, refusals, Ollama
+  service.py                search, reranking and answering in one place
+  report.py                 observation from the counts of AquaVision
+  api.py cli.py static/     HTTP API, command line, web page
+  evaluation.py             recall, MRR, nDCG with intervals
+  experiments.py            chunk sizes, models, search steps, latency
+  generation.py faithfulness.py   measures of the answers
+tests/
+```
+
+## Design decisions
+
+- **No RAG framework.** Every step is a few dozen lines that can be read, measured and replaced. This is how the odd
+  result about passage sizes came to light.
+- **PostgreSQL instead of a vector database.** Papers, vectors, questions and feedback live in one place, and exact
+  search is fast enough for some thousand passages.
+- **Keyword index in memory.** It is built at the start from the stored passages and cannot get out of step with them.
+- **A small local model.** The papers stay on the machine and a question costs nothing. The price is weaker Turkish.
+- **One request instead of an agent.** The questions of this collection are answered by one good search. Questions about
+  several papers would profit from a second one, see [Limits](#limits).
+- **Passages are quoted material.** The prompt tells the model to ignore instructions inside them, and the page shows
+  text from papers as text, never as HTML.
+
 ## Licence
 
 Code: MIT. The papers keep their own licences, listed in `corpus/documents.json`; the quotes in the question set
