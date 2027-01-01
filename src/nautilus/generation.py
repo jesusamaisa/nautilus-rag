@@ -220,7 +220,7 @@ def report() -> dict[str, Any]:
             for language in ("en", "tr")
         }
     if GRADES.exists():
-        # Verdicts from reading: correct, partial, wrong or refused. For a question without an
+        # Stored verdicts: correct, partial, wrong or refused. For a question without an
         # answer in the papers, "correct" means that the reply invents nothing.
         verdict = {(g["id"], g["language"]): g["grade"] for g in read(GRADES)}
         for split in ("dev", "test"):
